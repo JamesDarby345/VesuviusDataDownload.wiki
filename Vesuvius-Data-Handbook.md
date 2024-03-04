@@ -1,5 +1,21 @@
 PDF: [Vesuvius Data Handbook.pdf](https://github.com/JamesDarby345/VesuviusDataDownload/files/14481239/Vesuvius.Data.Handbook.pdf)
 
+# Table of Contents:
+
+### Scrolls
+[Scroll 1: PHerc Paris 4](#scroll-1-pherc-paris-4)<br>
+[Scroll 2: PHerc Paris 3](#scroll-2-pherc-paris-3)<br>
+[Scroll 3: PHerc 332](#scroll-3-pherc-332)<br>
+[Scroll 4: PHerc 1667](#scroll-4-pherc-1667)<br>
+
+### Fragments
+[Fragment 1: PHerc Paris 2 Fr47](#fragment-1-pherc-paris-2-fr47)<br>
+[Fragment 2: Pherc Paris 2 Fr 143](#fragment-2-pherca-paris-2-fr-143)<br>
+[Fragment 3: PHerc Paris 1 Fr 34](#fragment-3-pherc-paris-1-fr-34)<br>
+[Fragment 4: Pherc Paris 1 Fr 39](#fragment-4-pherca-paris-1-fr-39)<br>
+[Fragment 5: PHerc 1667 Cr 1 Fr 3](#fragment-5-pherc-1667-cr-1-fr-3)<br>
+[Fragment 6: PHerc 51 Cr 4 Fr 48](#fragment-6-pherc-51-cr-4-fr-48)<br>
+
 
 # Scrolls
 
@@ -151,7 +167,7 @@ Total Size: ~257GB
 
 # Fragments
 
-# Fragment 1: PHerc Paris 2 Fr47<br>
+# Fragment 1: PHerc Paris 2 Fr47
 <img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/ccd287c3-e40e-4ec7-882e-0c96aded5779 width=200><br>
 **Fragment 1, 54keV, 3.2um**
 ---
