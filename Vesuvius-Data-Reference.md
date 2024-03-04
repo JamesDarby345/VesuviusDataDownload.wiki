@@ -1,41 +1,116 @@
-The purpose of this document is to be a quick reference document for all the scroll and fragment scan data, provide pertinent information such as the data size, and provide links to the location on dl.ash2text.org. It is designed to help you use the [Vesuvius Data Download](https://github.com/JamesDarby345/VesuviusDataDownload) github repo. Thus new contributors can quickly familiarize themselves with all the scan data, and obtain it quickly with minimal friction. It also provides a convenient reference for all contributors to this challenge so they can know how much space they will need for which data.<br><br>
-PDF version available here: [Vesuvius Data Reference.pdf](https://github.com/JamesDarby345/VesuviusDataDownload/files/14481255/Vesuvius.Data.Reference.pdf)
-### Notes:
+# Purpose:
+The purpose of this document is to be a quick reference document for all the scroll and fragment scan data, provide pertinent information such as the data size, and provide links to the location on dl.ash2text.org. It is designed to help you use the [Vesuvius Data Download](https://github.com/JamesDarby345/VesuviusDataDownload) github repo. Thus new contributors can quickly familiarize themselves with all the scan data, and obtain it quickly with minimal friction. It also provides a convenient reference for all contributors to this challenge so they can know how much space they will need for which data.<br>
+
+## Important: Before beginning
 Before proceeding, you must agree to the data license to be provided the [login for the data server](https://scrollprize.org/data) to be able to use the links, or download the data with your own scripts, or using the [Vesuvius Data Download](https://github.com/JamesDarby345/VesuviusDataDownload) github repo.
+
+# Table of Contents:
+[Explanation of data](#explanation-of-data)
+  - Explains the different forms of the Vesuvius scan data and some of their use cases
+  - Currently includes discussion of:
+      - [Volumes & Masked Volumes](#volumes-&-masked-volumes)
+      - [Volume Grids](#volume-grids)
+      - [Segments](segments)
+      - [Fragments](fragments)
+      - [ID numbers](id-numbers)
+
+[What community created tools do what](#what-community-created-tools-do-what)
+  - A brief discussion with links to a small subset of the community created tools & projects for different use cases
+  - Includes the data form the tools work with, or work best with.
+
+[Scrolls](#scrolls)
+  - Provides a quick reference for what the data size, resolution, keV, links & id is of the Scroll scans.
+
+[Fragments](#fragments)
+  - Provides a quick reference for what the data size, resolution, keV, links & id is of the Fragment scans.
+
+# Explanation of data
 
 The following is an explanation of what the data is, and what it is used for, but more details about the data are available on the [data page](https://scrollprize.org/data) of the challenge website.
 
-### Volumes & Masked Volumes
-The Volumes are the stacked 2D .tif files, or the 'raw' data. This is the default way to download the data. They are best for 2D tasks where loading the entire face of the scroll at a time makes sense, like when using [Volume Cartographer](https://github.com/spacegaier/volume-cartographer). There are also masked versions of Scrolls 1 & 2, which use lossless lzw compression, thus taking less space (about 1/2 as much), but take longer to load into RAM due to the compression, negatively effecting responsiveness. Though there are ways around this
+## Volumes & Masked Volumes
+The Volumes are the stacked 2D .tif files, or the 'raw' data. This is the default way to download the data. They are called volumes, because each pixel in the image actually represents a value from 3D space from the CT scan, so it is actually called a voxel! Each pixel in the volume is representing a part of the scroll a specified number of um (micrometers) wide, tall, and deep. We just represent this as a 2D image pixel. Each Scan has the um resolution used detailed below in the Scroll section. They are best for 2D tasks where loading the entire 'face' of the scroll at a time makes sense, like when using [Volume Cartographer](https://github.com/spacegaier/volume-cartographer). There are also masked versions of Scrolls 1 & 2, which use lossless lzw compression, thus taking less space (about 1/2 as much), but take longer to load into RAM due to the compression, negatively effecting responsiveness. 
+
+Here are examples of a volume, and a masked volume from scroll 1.<br>
+<img width="300" alt="Screenshot 2024-03-04 at 8 17 07 AM" src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/a3b4b8d2-e8ea-444b-9171-f8ccc584cfde">
+<img width="300" alt="Screenshot 2024-03-04 at 8 13 11 AM" src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/4063a9db-c952-452b-bb19-e4caf852115f">
+
 
 *The volumes can be downloaded either in their entirety, or by specifying a range of values for smaller downloads, with the download_volume_sx.py files located in the Scroll folders. More details on ranges are available in the [Vesuvius Data Download](https://github.com/JamesDarby345/VesuviusDataDownload) github repo README.md file.*
 
-### Volume Grids
+## Volume Grids
 The Volume grids (only pre-provided for canonical scroll scans as of Feb 29 2024) are 500x500x500 cubes, which makes some operations easier, and downloading smaller portions easier. See [Vesuvius Build](https://github.com/spelufo/vesuvius-build) for more details on how they were made. They are probably the best form to use for developing auto-segmentation pipelines, and other applications that want to load local data in 3D space. @Spelufo provided volume grid mask .csv files for Scrolls 1 and 3 have  so you can just download the grids that actually have the scroll in them.
 
 *The volume grids can be downloaded with the download_vol_grid_sx.py files. If the masked .csv is available I recommend you use that option when running the file.* 
-#### .obj file to volume grid masks
-I have also developed code to identify which volume cubes contain a segment from the .obj file, and create a .csv mask, so you can just download volume cubes that have a particular segment in them. This may be useful for getting training or testing data for auto-segmentation pipelines without downloading all the cubes. Details for how to use it are in the [Vesuvius Data Download](https://github.com/JamesDarby345/VesuviusDataDownload) github repo README.md file.
+### .obj file to volume grid masks
+I have also developed code to identify which volume cubes contain a segment from the .obj file, and create a .csv mask, so you can just download volume cubes that have a particular segment in them. This may be useful for getting training or testing data for auto-segmentation pipelines without downloading all the cubes. Details for how to use will be in the [Vesuvius Data Download](https://github.com/JamesDarby345/VesuviusDataDownload) github repo README.md file.
 
-### Segments
-Segments are what we hope to automate the creation of. Right now the segments represent intense manual human effort. They have a number of files, but the most important are the layers .tif stack, which is what ink detection models will do inference on, and the .obj file which specifies where the vertices, faces, and normals are in 3d space, useful as auto-segmentation training data. The tif stacks can also be used to train ink detection models, if you can label them. Labelling has been done by identifying 'crackle' signal that Casey discovered. More details available [here](https://caseyhandmer.wordpress.com/2023/08/05/reading-ancient-scrolls/).
+## Segments
+Segments are what we hope to automate the creation of. They are virtually unrolled and flatten sections, or segments, of the scrolls from the Volumes. Right now the segments represent intense manual human effort. They have a number of files, but the most important are the layers .tif stack, which is what ink detection models will do inference on.
+
+<img width="300" alt="Screenshot 2024-03-04 at 8 27 35 AM" src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/dca56d2b-0127-483c-bac8-27895d04f149">
+<img width="300" alt="Screenshot 2024-03-04 at 8 41 35 AM" src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/d12f081e-9d86-4283-a4a3-7373a6e4730a">
+
+To the left is an example of a unified flattened segment (made from the .tif stack) of segment 20231210121321 from Scroll 1, one of the segments that was part of the 2023 Grand Prize. To the right is an example of the 2023 Grand Prize Ink Detection model output on that segment. (Note that the model uses the .tif stack, not the unified flattened segment shown above)
+
+_I ran the GP Ink Detection TimeSFormer Model on a number of segments from Scroll 1, the scroll that it is known to work on. I have made the full res files available in a google drive folder within the Vesuvius Challenge discord server. NOTE: you must agree to the [data agreement](https://docs.google.com/forms/d/e/1FAIpQLSf2lCOCwnO1xo0bc1QdlL0a034Uoe7zyjYBY2k33ZHslHE38Q/viewform) to access these outputs, and the server. Here is the discord server [message link](https://discord.com/channels/1079907749569237093/1207815125105639464/1214230203602042921)._
+
+The tif stacks can also be used to train ink detection models, if you can label them. 
+
+
+One form of labelling that has been done by identifying 'crackle' signal that Casey discovered. More details available [here](https://caseyhandmer.wordpress.com/2023/08/05/reading-ancient-scrolls/).
 
 <img width="200" alt="Casey Crackle Signal Example" src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/ee975a7f-1795-4046-b0ca-ab2b98af15a6">
 
 Human label-able Crackle signal example.
 
-Volume Cartographer also has a whole flattening pipeline, and the details of how it works and all the files it creates and uses go beyond the scope of this document, but understanding what is going on may help make better auto-segmentation techniques. 
+Another other important segment file type is the .obj files, which specifies where the vertices, faces, and normals are in 3d space, useful as auto-segmentation training data. The .obj files are created while segmenting with Volume Cartographer, Khartes, or perhaps your own auto-segmentation tool! To help show intuitively what the .obj files are, Khartes can load the .obj files and display them on the scroll data as shown below:
+
+<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/d4e277fe-a575-440e-b53f-61fc6eda42a1 width=500>
+
+The dots are vertices that happen to land exactly on the shown planes, and the white lines are the faces that are connected between bertices that don't land on the shown, x, y and z planes in that view.
+
+The .obj files, along with other file types, allow for flattening of the vertices into the nice flat segments shown previously.Volume Cartographer also has a whole flattening pipeline, and the details of how it works and all the files it creates and uses go beyond the scope of this document, but understanding what is going on may help make better auto-segmentation techniques. 
 
 *The segment files can be downloaded with the download_segments_sx.py files in each Scroll folder.*
 
-### ID Numbers
-The ID is a date and number to uniquely identify a scroll scan folder and its data. Each .tif file in the folder is not uniquely named between scrolls, simply providing the z-axis coordinate, 00000.tif, 10000.tif etc. The masked volumes use the same ID for the folder as the volumes, as do the volume cubes, but the cubes are named differently as the name provides the y,x,z coordinates of where the cube is from. The first 4 fragments were not given ID's, while the later Fragment scans do have ID's. Essentially the folder structure, typically the id number, differentiates the .tif files as the .tif names are used to provide the z-axis information.
+## Fragments
+The fragments are pieces of Herculaneum scrolls that have fell off, so we can see the ink on the surface with our eyes, or even better with an infrared camera. The fragment data for this challenge was scanned just like the scrolls, but typically at a higher resolution. The fragments also have volumes like the scroll volumes, but much more importantly, they also have surface volumes. The surface volumes are much smaller subset of files that are just the layers of, and around the surface. Once again these are in a .tif image stack, just like the segments The surface was also imaged with an ir camera, creating a binarized ink label that was painstakingly aligned with the scan to provide the only solid, truly verifiable ground truth data of ink on papyrus we have.
 
-### Note on the reported file sizes
-The file sizes are the reported size on disk from an APFS (Apple File System) formatted SSD. When you download the data, you may see slight variations in reported file size, but they will be usually lower. APFS adds additional file size for data integrity, journaling and metadata to enable Quality of Life features that other formats don't have, so take these sizes as approximate worst case bounds.
+<img width=300 alt="ir image" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/678cf47f-50ea-4e2a-91fb-a0b511679028>
+<img width=300 alt="inklabel" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/c9276b43-5b81-4b95-8c07-1a7bf2f593e0>
+<img width="300" alt="result surface volume" src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/eaf1b031-561c-4565-a98a-d7f73bee02c7">
+
+From left to right we have the Infrared (ir) camera image of the surface, the binarized ink label from the ir image, and the unified surface volume result.  
+
+The Fragments and their accompanying files are primarily useful for training and verifying Machine Learning ink detection models.
+
+_The fragments can be downloaded using the download_fragment_fx.py files in each fragment folder._
+
+## ID Numbers
+The ID is a date and number to uniquely identify a scroll scan folder and its data. Each .tif file in the folder is not uniquely named between scrolls, simply providing the z-axis coordinate, 00000.tif, 10000.tif etc. The masked volumes use the same ID for the folder as the volumes, as do the volume cubes, but the cubes are named differently as the name provides the y,x,z coordinates of where the cube is from. The first 4 fragments were not given ID's, while the later Fragment scans do have ID's. Essentially the folder structure, typically the id number, differentiates the .tif files as the .tif names are used to provide the z-axis information.
+<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/f89ebbfb-e66b-40fa-8512-6409d4e8e110 width=800>
+
+# What community created tools do what
+- Volume Cartographer is the best for 2D segmentation & flattening tools
+  - Works best with the unmasked volumes
+  - Up to date tutorial by @Bruiness will be up on the website soon
+  - Many community improvements have transformed this tool from the one described in the old tutorials, & it was the main driver behind the currently available segments, including the ones that won the 2023 Grand Prize. 
+  - @djosey and @Hari Seldon on the discord are some of the expert users of this tool and you can direct additional questions to them. 
+- [Khartes](https://github.com/KhartesViewer/khartes) is best for trickier segmentation where a 3D perspective can help & viewing the data real time with ome-ZARR & .obj file display
+  - Khartes is the most flexible software in terms of data it accepts, able to work with the volumes masked or unmasked, the volume grids & load in the .obj files. But it works best with ome-ZARR files. An ome-ZARR essentially chunks the data intelligently so your computer knows how to load it faster and at the appropriate resolution. They are not on the data server as of march 4th 2024, but can be created from the volumes (ideally the masked volumes for Scrolls 1 & 2) from [this repo](https://github.com/KhartesViewer/scroll2zarr).
+  - Its current use case for segmentation is to refine & improve labels created with Volume Cartographer.
+  - The main limiting factor of the segmentation in Khartes is that it can only work with points varying in 2 axis, meaning segments that curve into themselves have to be done in multiple attempts.
+  - The Khartes repo also has extensive documentation, and the maintainer @KhartesChuck on discord has been very responsive. 
+- [ThaumatoAnaklyptor](https://github.com/schillij95/ThaumatoAnakalyptor) (or thaumo for short) from @RICHI is the current best open sourced auto segmentation approach as of March 4th 2024 
+  - It is rather technical, and computationally heavy (for now) but the most promising (& exciting!) approach that is public. 
+  - If you are up for running (& hopefully improving) it, the volume grids work best with it. 
 
 # Scrolls
 The CT scan outputs of the scrolls that have been released, used for segmenting to make segments, flatten portions, that then ink detection models will detect ink on, so we can read the scrolls!!!
+
+#### Note on the reported file sizes
+The file sizes are the reported size on disk from an APFS (Apple File System) formatted SSD. When you download the data, you may see slight variations in reported file size, but they will be usually lower. APFS adds additional file size for data integrity, journaling and metadata to enable Quality of Life features that other formats don't have, so take these sizes as approximate worst case bounds.
 
 ## 2019 Scans
 
