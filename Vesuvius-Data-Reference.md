@@ -1,5 +1,5 @@
 The purpose of this document is to be a quick reference document for all the scroll and fragment scan data, provide pertinent information such as the data size, and provide links to the location on dl.ash2text.org. It is designed to help you use the [Vesuvius Data Download](https://github.com/JamesDarby345/VesuviusDataDownload) github repo. Thus new contributors can quickly familiarize themselves with all the scan data, and obtain it quickly with minimal friction. It also provides a convenient reference for all contributors to this challenge so they can know how much space they will need for which data.<br><br>
-[Vesuvius Data Reference.pdf](https://github.com/JamesDarby345/VesuviusDataDownload/files/14481255/Vesuvius.Data.Reference.pdf)
+PDF version available here: [Vesuvius Data Reference.pdf](https://github.com/JamesDarby345/VesuviusDataDownload/files/14481255/Vesuvius.Data.Reference.pdf)
 ### Notes:
 Before proceeding, you must agree to the data license to be provided the [login for the data server](https://scrollprize.org/data) to be able to use the links, or download the data with your own scripts, or using the [Vesuvius Data Download](https://github.com/JamesDarby345/VesuviusDataDownload) github repo.
 
@@ -39,7 +39,7 @@ The CT scan outputs of the scrolls that have been released, used for segmenting 
 
 ## 2019 Scans
 
-## Scroll 1: PHerc Paris 4
+# Scroll 1: PHerc Paris 4
 <img src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/9577be58-3080-4607-b98f-c2bd6ef6b743" width=400><br>
 **Scroll 1, 54keV, 7.91 um**<br>
 ---
@@ -63,7 +63,7 @@ The CT scan outputs of the scrolls that have been released, used for segmenting 
   - Total Tifs: 14375
   - Total size: ~990GB
 
-## Scroll 2: PHerc Paris 3
+# Scroll 2: PHerc Paris 3
 <img src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/76390918-68a1-450f-8cec-4c712d782427" width=400><br>
 **Scroll 2, 54keV, 7.91um**<br>
 ---
@@ -117,7 +117,7 @@ The CT scan outputs of the scrolls that have been released, used for segmenting 
 From EduceLab Herculaneum Scroll Data (2023) [Info Sheet](https://drive.google.com/file/d/1I6JNrR6A9pMdANbn6uAuXbcDNwjk8qZ2/view)
 *EduceLab Doc Version 8 (12/15/23)*
 
-## Scroll 3: PHerc 332
+# Scroll 3: PHerc 332
 <img src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/a7568fa9-f365-43f3-8e68-303cd29abcb2" width=200><br>
 
 **PHerc 332, 53 keV, 3.24 um (canonical)**
@@ -154,8 +154,8 @@ Tif size: 177MB<br>
 Total Tifs: 22931<br>
 Total size: ~4TB
 
-## Scroll 4: PHerc 1667
-<img src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/538a4a5e-8b3a-4bcf-b6c9-5cc5024699d9" width=200><br>
+# Scroll 4: PHerc 1667
+<img src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/538a4a5e-8b3a-4bcf-b6c9-5cc5024699d9" width=300><br>
 
 **PHerc 1667, 88 keV, 3.24 um (canonical)**
 ---
@@ -186,84 +186,96 @@ Total Size: ~257GB
 # Fragments
 Small pieces of scroll that are broken off that have been scanned, allowing us to use them as ground truth as the surface level ink is visible to the naked eye, or if not, infrared cameras. The fragments have .tif stacks, like the segments from the scrolls, for the surface volume, and an ink_label.png which has been aligned to the scan to serve as a label.
 
-**Fragment 1: PHerc Paris 2 Fr47**
-<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/ccd287c3-e40e-4ec7-882e-0c96aded5779 width=200>
+# Fragment 1: PHerc Paris 2 Fr47<br>
+<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/ccd287c3-e40e-4ec7-882e-0c96aded5779 width=200><br>
 **Fragment 1, 54keV, 3.2um**
-[Surface Volume](http://dl.ash2txt.org/fragments/Frag1.volpkg/working/54keV_exposed_surface/surface_volume/)
-Tif size: 119MB
+---
+[Surface Volume](http://dl.ash2txt.org/fragments/Frag1.volpkg/working/54keV_exposed_surface/surface_volume/)<br>
+Tif size: 119MB<br>
 Total size: ~7.8GB
 
-**Fragment 2: Pherc Paris 2 Fr 143**
-<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/cfb1a29a-edc5-4e7c-a6af-4dc5466ec064 width=200>
+# Fragment 2: Pherc Paris 2 Fr 143
+<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/cfb1a29a-edc5-4e7c-a6af-4dc5466ec064 width=200><br>
 **Fragment 2, 54keV, 3.2um**
-[Surface Volume](http://dl.ash2txt.org/fragments/Frag2.volpkg/working/54keV_exposed_surface/surface_volume/)
-Tif size: 294MB
+---
+[Surface Volume](http://dl.ash2txt.org/fragments/Frag2.volpkg/working/54keV_exposed_surface/surface_volume/)<br>
+Tif size: 294MB<br>
 Total size: ~19.4GB
 
-**Fragment 3: PHerc Paris 1 Fr 34**
-<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/cbccbdac-d5b8-4584-8670-e9ecbfb7049d width=200>
+# Fragment 3: PHerc Paris 1 Fr 34
+<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/cbccbdac-d5b8-4584-8670-e9ecbfb7049d width=200><br>
 **Fragment 3, 54keV, 3.2um**
-[Surface Volume](http://dl.ash2txt.org/fragments/Frag3.volpkg/working/54keV_exposed_surface/surface_volume/)
-Tif size: 85MB
+---
+[Surface Volume](http://dl.ash2txt.org/fragments/Frag3.volpkg/working/54keV_exposed_surface/surface_volume/)<br>
+Tif size: 85MB<br>
 Total size: ~5.6GB
 
-**Fragment 4: Pherc Paris 1 Fr 39**
-<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/50f4780c-3e0a-4160-8a76-bdf5561481d6 width=200>
+# Fragment 4: Pherc Paris 1 Fr 39
+<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/50f4780c-3e0a-4160-8a76-bdf5561481d6 width=200><br>
 **Fragment 4, 54keV, 3.2um**
-[Surface Volume](http://dl.ash2txt.org/fragments/Frag4.volpkg/working/54keV_exposed_surface/PHercParis1Fr39_54keV_surface_volume/)
-Tif Size: 136MB
+---
+[Surface Volume](http://dl.ash2txt.org/fragments/Frag4.volpkg/working/54keV_exposed_surface/PHercParis1Fr39_54keV_surface_volume/)<br>
+Tif Size: 136MB<br>
 Total Size: ~9GB
 
-**Fragment 5: PHerc 1667 Cr 1 Fr 3**
-<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/a6a303ae-6d9a-4480-9fd6-169ab71cea43 width=200>
+# Fragment 5: PHerc 1667 Cr 1 Fr 3
+<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/a6a303ae-6d9a-4480-9fd6-169ab71cea43 width=200><br>
 **PHerc 1667, Cr. 1, Fr. 3, 70 keV, 3.24 um (canonical)**
-[Surface Volume](http://dl.ash2txt.org/fragments/PHerc1667Cr01Fr03.volpkg/working/PHerc1667Cr01Fr03_70keV_3.24um/surface_processing/surface_volume/),[Volume](http://dl.ash2txt.org/fragments/PHerc1667Cr01Fr03.volpkg/volumes/20231121133215/)
-ID: 20231121133215
-Surface Volume:
-- Tif Size: 67MB
-- Total size: ~4.4GB
-Volume:
-- Tif size: 12.4MB, Surface:64MB
-- Total Tifs: 7009
-- Total Size: ~87GB
+---
+[Surface Volume](http://dl.ash2txt.org/fragments/PHerc1667Cr01Fr03.volpkg/working/PHerc1667Cr01Fr03_70keV_3.24um/surface_processing/surface_volume/),[Volume](http://dl.ash2txt.org/fragments/PHerc1667Cr01Fr03.volpkg/volumes/20231121133215/)<br>
+**ID:** 20231121133215<br>
+**Surface Volume:**
+  - Tif Size: 67MB
+  - Total size: ~4.4GB
+
+**Volume:**
+  - Tif size: 12.4MB, Surface:64MB
+  - Total Tifs: 7009
+  - Total Size: ~87GB
 
 **PHerc 1667, Cr. 1, Fr. 3, 70 keV, 7.91 um**
-[Volume](http://dl.ash2txt.org/fragments/PHerc1667Cr01Fr03.volpkg/volumes/20231130111236/), [transform](http://dl.ash2txt.org/fragments/PHerc1667Cr01Fr03.volpkg/transforms/20231121133215-to-20231130111236.json)
-ID: 20231130111236
-Tif size: 2.7MB
-Total Tifs: 3130
+---
+[Volume](http://dl.ash2txt.org/fragments/PHerc1667Cr01Fr03.volpkg/volumes/20231130111236/), [transform](http://dl.ash2txt.org/fragments/PHerc1667Cr01Fr03.volpkg/transforms/20231121133215-to-20231130111236.json)<br>
+**ID:** 20231130111236<br>
+Tif size: 2.7MB<br>
+Total Tifs: 3130<br>
 Total Size: ~8.5GB
 
-**Fragment 6: PHerc 51 Cr 4 Fr 48**
-<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/a38f0103-fa9a-4902-9054-7228e29853ac width=200>
+# Fragment 6: PHerc 51 Cr 4 Fr 48
+<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/a38f0103-fa9a-4902-9054-7228e29853ac width=200><br>
 **PHerc 51, Cr. 4, Fr. 8, 53 keV, 3.24 um (canonical)**
-[Surface Volume](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/working/PHerc0051Cr04Fr08_53keV_3.24um/surface_processing/surface_volume/),[Volume](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/volumes/20231121152933/)
-ID: 20231121152933
-Surface Volume:
-- Tif size: 118MB
-- Total size: ~7.8GB
-Volume:
-- Tif size: 28.8MB
-- Total Tifs: 8854
-- Total size: ~256GB
+---
+[Surface Volume](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/working/PHerc0051Cr04Fr08_53keV_3.24um/surface_processing/surface_volume/),[Volume](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/volumes/20231121152933/)<br>
+**ID:** 20231121152933<br>
+**Surface Volume:**
+  - Tif size: 118MB
+  - Total size: ~7.8GB
+
+**Volume:**
+  - Tif size: 28.8MB
+  - Total Tifs: 8854
+  - Total size: ~256GB
 
 **PHerc 51, Cr. 4, Fr. 8, 53 keV, 7.91 um**
-[Volume](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/volumes/20231130112027/), [transform](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/transforms/20231121152933-to-20231130112027.json)
-ID: 20231130112027
-TIF size: 5.8MB
-Total Tifs: 3682
+---
+[Volume](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/volumes/20231130112027/), [transform](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/transforms/20231121152933-to-20231130112027.json)<br>
+**ID:** 20231130112027<br>
+TIF size: 5.8MB<br>
+Total Tifs: 3682<br>
 Total size: ~21.4GB
 
 **PHerc 51, Cr. 4, Fr. 8, 70 keV, 3.24 um**
-[Volume](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/volumes/20231201120546/), [transform](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/transforms/20231121152933-to-20231201120546.json)
-ID: 20231201120546
-Tif size: 28.5MB
-Total Tifs: 8854
+---
+[Volume](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/volumes/20231201120546/), [transform](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/transforms/20231121152933-to-20231201120546.json)<br>
+**ID:** 20231201120546<br>
+Tif size: 28.5MB<br>
+Total Tifs: 8854<br>
 Total Size: ~253GB
 
 **PHerc 51, Cr. 4, Fr. 8, 88 keV, 3.24 um**
-[Volume](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/volumes/20231201112849/), [transform](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/transforms/20231121152933-to-20231201112849.json)
-ID: 20231201112849
-Tif size: 28.5MB
-Total Tifs: 8854
+---
+[Volume](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/volumes/20231201112849/), [transform](http://dl.ash2txt.org/fragments/PHerc0051Cr04Fr08.volpkg/transforms/20231121152933-to-20231201112849.json)<br>
+**ID:** 20231201112849<br>
+Tif size: 28.5MB<br>
+Total Tifs: 8854<br>
 Total Size: ~253GB
