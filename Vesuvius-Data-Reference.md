@@ -77,9 +77,9 @@ The .obj files, along with other file types, allow for flattening of the vertice
 ## Fragments
 The fragments are pieces of Herculaneum scrolls that have fell off, so we can see the ink on the surface with our eyes, or even better with an infrared camera. The fragment data for this challenge was scanned just like the scrolls, but typically at a higher resolution. The fragments also have volumes like the scroll volumes, but much more importantly, they also have surface volumes. The surface volumes are much smaller subset of files that are just the layers of, and around the surface. Once again these are in a .tif image stack, just like the segments The surface was also imaged with an ir camera, creating a binarized ink label that was painstakingly aligned with the scan to provide the only solid, truly verifiable ground truth data of ink on papyrus we have.
 
-<img width=300 alt="ir image" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/678cf47f-50ea-4e2a-91fb-a0b511679028>
-<img width=300 alt="inklabel" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/c9276b43-5b81-4b95-8c07-1a7bf2f593e0>
-<img width="300" alt="result surface volume" src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/eaf1b031-561c-4565-a98a-d7f73bee02c7">
+<img width=250 alt="ir image" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/678cf47f-50ea-4e2a-91fb-a0b511679028>
+<img width=250 alt="inklabel" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/c9276b43-5b81-4b95-8c07-1a7bf2f593e0>
+<img width="250" alt="result surface volume" src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/eaf1b031-561c-4565-a98a-d7f73bee02c7">
 
 From left to right we have the Infrared (ir) camera image of the surface, the binarized ink label from the ir image, and the unified surface volume result.  
 
