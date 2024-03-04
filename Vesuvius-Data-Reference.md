@@ -1,6 +1,5 @@
-# Vesuvius Data Reference
 The purpose of this document is to be a quick reference document for all the scroll and fragment scan data, provide pertinent information such as the data size, and provide links to the location on dl.ash2text.org. It is designed to help you use the [Vesuvius Data Download](https://github.com/JamesDarby345/VesuviusDataDownload) github repo. Thus new contributors can quickly familiarize themselves with all the scan data, and obtain it quickly with minimal friction. It also provides a convenient reference for all contributors to this challenge so they can know how much space they will need for which data.
-# Notes:
+### Notes:
 Before proceeding, you must agree to the data license to be provided the [login for the data server](https://scrollprize.org/data) to be able to use the links, or download the data with your own scripts, or using the [Vesuvius Data Download](https://github.com/JamesDarby345/VesuviusDataDownload) github repo.
 
 The following is an explanation of what the data is, and what it is used for, but more details about the data are available on the [data page](https://scrollprize.org/data) of the challenge website.
@@ -18,8 +17,10 @@ The Volume grids (only pre-provided for canonical scroll scans as of Feb 29 2024
 I have also developed code to identify which volume cubes contain a segment from the .obj file, and create a .csv mask, so you can just download volume cubes that have a particular segment in them. This may be useful for getting training or testing data for auto-segmentation pipelines without downloading all the cubes. Details for how to use it are in the [Vesuvius Data Download](https://github.com/JamesDarby345/VesuviusDataDownload) github repo README.md file.
 
 ### Segments
-Segments are what we hope to automate the creation of. Right now the segments represent intense manual human effort. They have a number of files, but the most important are the layers .tif stack, which is what ink detection models will do inference on, and the .obj file which specifies where the vertices, faces, and normals are in 3d space, useful as auto-segmentation training data. The tif stacks can also be used to train ink detection models, if you can label them. Labelling has been done by identifying 'crackle' signal that Casey discovered. More details available [here](https://caseyhandmer.wordpress.com/2023/08/05/reading-ancient-scrolls/) 
-![[Screenshot 2024-03-03 at 4.01.24 PM.png|200]]
+Segments are what we hope to automate the creation of. Right now the segments represent intense manual human effort. They have a number of files, but the most important are the layers .tif stack, which is what ink detection models will do inference on, and the .obj file which specifies where the vertices, faces, and normals are in 3d space, useful as auto-segmentation training data. The tif stacks can also be used to train ink detection models, if you can label them. Labelling has been done by identifying 'crackle' signal that Casey discovered. More details available [here](https://caseyhandmer.wordpress.com/2023/08/05/reading-ancient-scrolls/).
+
+<img width="200" alt="Screenshot 2024-03-03 at 4 01 24 PM" src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/ee975a7f-1795-4046-b0ca-ab2b98af15a6">
+
 Human label-able Crackle signal example.
 
 Volume Cartographer also has a whole flattening pipeline, and the details of how it works and all the files it creates and uses go beyond the scope of this document, but understanding what is going on may help make better auto-segmentation techniques. 
@@ -36,9 +37,10 @@ The CT scan outputs of the scrolls that have been released, used for segmenting 
 
 ### 2019 Scans
 
-**Scroll 1: PHerc Paris 4**
-![[Scroll1_PHercParis4.png|250]]
-**Scroll 1, 54keV, 7.91 um**
+**Scroll 1: PHerc Paris 4**<br>
+<img src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/9577be58-3080-4607-b98f-c2bd6ef6b743" width=200>
+<br>
+**Scroll 1, 54keV, 7.91 um**<br>
 [Volume](http://dl.ash2txt.org/full-scrolls/Scroll1.volpkg/volumes/20230205180739/),[Volume Grid](http://dl.ash2txt.org/full-scrolls/Scroll1.volpkg/volume_grids/20230205180739/),[Masked Volume](http://dl.ash2txt.org/full-scrolls/Scroll1.volpkg/volumes_masked/),[Segments](http://dl.ash2txt.org/full-scrolls/Scroll1.volpkg/paths/)
 ID: 20230205180739
 Volumes:
