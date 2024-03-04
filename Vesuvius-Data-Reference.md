@@ -1,11 +1,11 @@
-# Purpose:
+# Purpose
 The purpose of this document is to be a quick reference document for all the scroll and fragment scan data, provide pertinent information such as the data size, and provide links to the location on dl.ash2text.org. It is designed to help you use the [Vesuvius Data Download](https://github.com/JamesDarby345/VesuviusDataDownload) github repo. Thus new contributors can quickly familiarize themselves with all the scan data, and obtain it quickly with minimal friction. It also provides a convenient reference for all contributors to this challenge so they can know how much space they will need for which data.<br>
 
 ## Important: Before beginning
 Before proceeding, you must agree to the data license to be provided the [login for the data server](https://scrollprize.org/data) to be able to use the links, or download the data with your own scripts, or using the [Vesuvius Data Download](https://github.com/JamesDarby345/VesuviusDataDownload) github repo.
 
-# Table of Contents:
-[Explanation of data](#explanation-of-data)
+# Table of Contents
+**[Explanation of data](#explanation-of-data)**
   - Explains the different forms of the Vesuvius scan data and some of their use cases
   - Currently includes discussion of:
       - [Volumes & Masked Volumes](#volumes-&-masked-volumes)
@@ -14,14 +14,14 @@ Before proceeding, you must agree to the data license to be provided the [login 
       - [Fragments](fragments)
       - [ID numbers](id-numbers)
 
-[What community created tools do what](#what-community-created-tools-do-what)
+**[What community created tools do what](#what-community-created-tools-do-what)**
   - A brief discussion with links to a small subset of the community created tools & projects for different use cases
   - Includes the data form the tools work with, or work best with.
 
-[Scrolls](#scrolls)
+**[Scrolls](#scrolls)**
   - Provides a quick reference for what the data size, resolution, keV, links & id is of the Scroll scans.
 
-[Fragments](#fragments)
+**[Fragments](#fragments)**
   - Provides a quick reference for what the data size, resolution, keV, links & id is of the Fragment scans.
 
 # Explanation of data
@@ -92,17 +92,21 @@ The ID is a date and number to uniquely identify a scroll scan folder and its da
 <img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/f89ebbfb-e66b-40fa-8512-6409d4e8e110 width=800>
 
 # What community created tools do what
-- Volume Cartographer is the best for 2D segmentation & flattening tools
+Updated March 4th 2024
+## Volume Cartographer 
+Volume Cartographer (VC) is the best tool for 2D segmentation & flattening tools
   - Works best with the unmasked volumes
   - Up to date tutorial by @Bruiness will be up on the website soon
   - Many community improvements have transformed this tool from the one described in the old tutorials, & it was the main driver behind the currently available segments, including the ones that won the 2023 Grand Prize. 
   - @djosey and @Hari Seldon on the discord are some of the expert users of this tool and you can direct additional questions to them. 
-- [Khartes](https://github.com/KhartesViewer/khartes) is best for trickier segmentation where a 3D perspective can help & viewing the data real time with ome-ZARR & .obj file display
+## Khartes
+[Khartes](https://github.com/KhartesViewer/khartes)  is best tool for trickier segmentation where a 3D perspective can help & viewing the data real time with ome-ZARR & .obj file display
   - Khartes is the most flexible software in terms of data it accepts, able to work with the volumes masked or unmasked, the volume grids & load in the .obj files. But it works best with ome-ZARR files. An ome-ZARR essentially chunks the data intelligently so your computer knows how to load it faster and at the appropriate resolution. They are not on the data server as of march 4th 2024, but can be created from the volumes (ideally the masked volumes for Scrolls 1 & 2) from [this repo](https://github.com/KhartesViewer/scroll2zarr).
   - Its current use case for segmentation is to refine & improve labels created with Volume Cartographer.
   - The main limiting factor of the segmentation in Khartes is that it can only work with points varying in 2 axis, meaning segments that curve into themselves have to be done in multiple attempts.
   - The Khartes repo also has extensive documentation, and the maintainer @KhartesChuck on discord has been very responsive. 
-- [ThaumatoAnaklyptor](https://github.com/schillij95/ThaumatoAnakalyptor) (or thaumo for short) from @RICHI is the current best open sourced auto segmentation approach as of March 4th 2024 
+## ThaumatoAnaklyptor
+[ThaumatoAnaklyptor](https://github.com/schillij95/ThaumatoAnakalyptor) (or thaumo for short) from @RICHI is the current best open sourced auto segmentation approach as of March 4th 2024 
   - It is rather technical, and computationally heavy (for now) but the most promising (& exciting!) approach that is public. 
   - If you are up for running (& hopefully improving) it, the volume grids work best with it. 
 
