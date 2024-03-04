@@ -37,11 +37,12 @@ The file sizes are the reported size on disk from an APFS (Apple File System) fo
 # Scrolls
 The CT scan outputs of the scrolls that have been released, used for segmenting to make segments, flatten portions, that then ink detection models will detect ink on, so we can read the scrolls!!!
 
-### 2019 Scans
+## 2019 Scans
 
-### Scroll 1: PHerc Paris 4
+## Scroll 1: PHerc Paris 4
 <img src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/9577be58-3080-4607-b98f-c2bd6ef6b743" width=400><br>
 **Scroll 1, 54keV, 7.91 um**<br>
+---
 [Volume](http://dl.ash2txt.org/full-scrolls/Scroll1.volpkg/volumes/20230205180739/),
 [Volume Grid](http://dl.ash2txt.org/full-scrolls/Scroll1.volpkg/volume_grids/20230205180739/),
 [Masked Volume](http://dl.ash2txt.org/full-scrolls/Scroll1.volpkg/volumes_masked/),
@@ -62,9 +63,10 @@ The CT scan outputs of the scrolls that have been released, used for segmenting 
   - Total Tifs: 14375
   - Total size: ~990GB
 
-### Scroll 2: PHerc Paris 3
+## Scroll 2: PHerc Paris 3
 <img src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/76390918-68a1-450f-8cec-4c712d782427" width=400><br>
 **Scroll 2, 54keV, 7.91um**<br>
+---
 [Volume](http://dl.ash2txt.org/full-scrolls/Scroll2.volpkg/volumes/20230210143520/),
 [Volume Grid](http://dl.ash2txt.org/full-scrolls/Scroll2.volpkg/volume_grids/20230210143520/),
 [Masked Volumes](http://dl.ash2txt.org/full-scrolls/Scroll2.volpkg/volumes_masked/20230210143520/),
@@ -85,79 +87,101 @@ The CT scan outputs of the scrolls that have been released, used for segmenting 
   - Total Tifs: 14427
   - Total size (approximate): ~2.2TB
 
-**Scroll 2, 88keV, 7.91um**
-[Volume](http://dl.ash2txt.org/full-scrolls/Scroll2.volpkg/volumes/20230212125146/),[Volume Grid](http://dl.ash2txt.org/full-scrolls/Scroll2.volpkg/volume_grids/20230212125146/),[Volume Masked](http://dl.ash2txt.org/full-scrolls/Scroll2.volpkg/volumes_masked/20230212125146/)
-*\*Note that this is only a smaller slice of scroll 2*
-ID: 20230212125146
-Volume:
-- Tif size: 180MB
-- Total Tifs: 1609
-- Total size: ~290 GB
-Volume Grids:
-- Grid Tif size: 238MB
-- Total grids: 1564
-- Total size: ~33GBB
-Masked Volumes:
-- Tif size: 142-148MB
-- Total Tifs: 1609
-- Total size: ~240GB
-### 2023 Scans
+**Scroll 2, 88keV, 7.91um**<br>
+---
+[Volume](http://dl.ash2txt.org/full-scrolls/Scroll2.volpkg/volumes/20230212125146/),
+[Volume Grid](http://dl.ash2txt.org/full-scrolls/Scroll2.volpkg/volume_grids/20230212125146/),
+[Volume Masked](http://dl.ash2txt.org/full-scrolls/Scroll2.volpkg/volumes_masked/20230212125146/)<br>
+*\*Note that this is only a smaller slice of scroll 2*<br>
+**ID:** 20230212125146<br>
+**Volume:**
+  - Tif size: 180MB
+  - Total Tifs: 1609
+  - Total size: ~290 GB
 
-**2023 Datasets** **as of Feb 29 2024**
-![[Screenshot 2024-02-29 at 4.14.49 PM.png|500]]
+**Volume Grids:**
+  - Grid Tif size: 238MB
+  - Total grids: 1564
+  - Total size: ~33GBB
+
+**Masked Volumes:**
+  - Tif size: 142-148MB
+  - Total Tifs: 1609
+  - Total size: ~240GB
+
+## 2023 Scans
+
+**2023 Datasets** **as of Feb 29 2024**<br>
+![Screenshot 2024-02-29 at 4 14 49 PM](https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/d08dfa54-eac1-49b2-8013-a6846a58f82d)
+
 From EduceLab Herculaneum Scroll Data (2023) [Info Sheet](https://drive.google.com/file/d/1I6JNrR6A9pMdANbn6uAuXbcDNwjk8qZ2/view)
 *EduceLab Doc Version 8 (12/15/23)*
 
-**Scroll 3: PHerc 332**
-<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/a7568fa9-f365-43f3-8e68-303cd29abcb2 width =400>
+## Scroll 3: PHerc 332
+<img src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/a7568fa9-f365-43f3-8e68-303cd29abcb2" width=200><br>
 
 **PHerc 332, 53 keV, 3.24 um (canonical)**
-[Volume](http://dl.ash2txt.org/full-scrolls/PHerc0332.volpkg/volumes/20231027191953/), [Volume Grids](http://dl.ash2txt.org/full-scrolls/PHerc0332.volpkg/volume_grids/20231027191953/),[Segments](http://dl.ash2txt.org/full-scrolls/PHerc0332.volpkg/paths/)
-ID: 20231027191953
-Volume:
-- Tif size: 177MB
-- Total tifs: 22940
-- Total size: ~4TB
-Masked Volume Grid:
-- Grid Tif size: 253MB
-- Total masked grids: 7600
-- Total masked size: ~1.93TB
+---
+<br>[Volume](http://dl.ash2txt.org/full-scrolls/PHerc0332.volpkg/volumes/20231027191953/),
+[Volume Grids](http://dl.ash2txt.org/full-scrolls/PHerc0332.volpkg/volume_grids/20231027191953/),
+[Segments](http://dl.ash2txt.org/full-scrolls/PHerc0332.volpkg/paths/)<br>
+**ID:** 20231027191953<br>
+**Volume:**
+  - Tif size: 177MB
+  - Total tifs: 22940
+  - Total size: ~4TB
+
+**Masked Volume Grid:**
+  - Grid Tif size: 253MB
+  - Total masked grids: 7600
+  - Total masked size: ~1.93TB
 
 **PHerc 332, 53 keV, 7.91 um**
-[Volume](http://dl.ash2txt.org/full-scrolls/PHerc0332.volpkg/volumes/20231117143551/), [transform](http://dl.ash2txt.org/full-scrolls/PHerc0332.volpkg/transforms/20231027191953-to-20231117143551.json)
-ID: 20231117143551
-Tif size: 24MB
-Total Tifs: 9777
+---
+<br>[Volume](http://dl.ash2txt.org/full-scrolls/PHerc0332.volpkg/volumes/20231117143551/),
+[transform](http://dl.ash2txt.org/full-scrolls/PHerc0332.volpkg/transforms/20231027191953-to-20231117143551.json)<br>
+**ID:** 20231117143551<br>
+Tif size: 24MB<br>
+Total Tifs: 9777<br>
 Total Size: ~235GB
 
 **PHerc 332, 70 keV, 3.24 um**
-[Volume](http://dl.ash2txt.org/full-scrolls/PHerc0332.volpkg/volumes/20231201141544/), [transform](http://dl.ash2txt.org/full-scrolls/PHerc0332.volpkg/transforms/20231027191953-to-20231201141544.json)
-ID: 20231201141544
-Tif size: 177MB
-Total Tifs: 22931
+---
+<br>[Volume](http://dl.ash2txt.org/full-scrolls/PHerc0332.volpkg/volumes/20231201141544/),
+[transform](http://dl.ash2txt.org/full-scrolls/PHerc0332.volpkg/transforms/20231027191953-to-20231201141544.json)<br>
+**ID:** 20231201141544<br>
+Tif size: 177MB<br>
+Total Tifs: 22931<br>
 Total size: ~4TB
 
-**Scroll 4: PHerc 1667**
-<img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/538a4a5e-8b3a-4bcf-b6c9-5cc5024699d9 width=400>
+## Scroll 4: PHerc 1667
+<img src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/538a4a5e-8b3a-4bcf-b6c9-5cc5024699d9" width=200><br>
 
 **PHerc 1667, 88 keV, 3.24 um (canonical)**
-[Volume](http://dl.ash2txt.org/full-scrolls/PHerc1667.volpkg/volumes/20231107190228/), [Volume Grids](http://dl.ash2txt.org/full-scrolls/PHerc1667.volpkg/volume_grids/20231107190228/),[Segments](http://dl.ash2txt.org/full-scrolls/PHerc1667.volpkg/paths/)
-ID: 20231107190228
-Volume:
-- Tif Size: 129MB
-- Total Tifs: 26390
-- Total Size: ~3.4TB
-Volume Grid:
-- Grid Tif size: 250MB
-- Total Grids: 14416
-- Total size: ~3.4TB
+---
+<br>[Volume](http://dl.ash2txt.org/full-scrolls/PHerc1667.volpkg/volumes/20231107190228/),
+[Volume Grids](http://dl.ash2txt.org/full-scrolls/PHerc1667.volpkg/volume_grids/20231107190228/),
+[Segments](http://dl.ash2txt.org/full-scrolls/PHerc1667.volpkg/paths/)<br>
+**ID:** 20231107190228<br>
+**Volume:**
+  - Tif Size: 129MB
+  - Total Tifs: 26390
+  - Total Size: ~3.4TB
+
+**Volume Grid:**
+  - Grid Tif size: 250MB
+  - Total Grids: 14416
+  - Total size: ~3.4TB
 
 **PHerc 1667, 53 keV, 7.91 um**
-[Volume](http://dl.ash2txt.org/full-scrolls/PHerc1667.volpkg/volumes/20231117161658/), [transform](http://dl.ash2txt.org/full-scrolls/PHerc1667.volpkg/transforms/20231107190228-to-20231117161658.json)
-ID: 20231117161658
-Tif size: 23MB
-Total Tifs: 11173
+---
+<br>[Volume](http://dl.ash2txt.org/full-scrolls/PHerc1667.volpkg/volumes/20231117161658/),
+[transform](http://dl.ash2txt.org/full-scrolls/PHerc1667.volpkg/transforms/20231107190228-to-20231117161658.json)<br>
+**ID:** 20231117161658<br>
+Tif size: 23MB<br>
+Total Tifs: 11173<br>
 Total Size: ~257GB
+
 
 # Fragments
 Small pieces of scroll that are broken off that have been scanned, allowing us to use them as ground truth as the surface level ink is visible to the naked eye, or if not, infrared cameras. The fragments have .tif stacks, like the segments from the scrolls, for the surface volume, and an ink_label.png which has been aligned to the scan to serve as a label.
