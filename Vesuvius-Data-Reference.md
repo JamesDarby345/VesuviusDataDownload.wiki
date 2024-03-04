@@ -10,6 +10,7 @@ Before proceeding, you must agree to the data license to be provided the [login 
   - Currently includes discussion of:
       - [Volumes and Masked Volumes](#volumes-and-masked-volumes)
       - [Volume Grids](#volume-grids)
+         - [obj file to volume grid mask](#obj-file-to-volume-grid-masks)
       - [Segments](#segments)
       - [Fragments](#fragments)
       - [ID numbers](#id-numbers)
@@ -42,8 +43,10 @@ Here are examples of a volume, and a masked volume from scroll 1.<br>
 The Volume grids (only pre-provided for canonical scroll scans as of Feb 29 2024) are 500x500x500 cubes, which makes some operations easier, and downloading smaller portions easier. See [Vesuvius Build](https://github.com/spelufo/vesuvius-build) for more details on how they were made. They are probably the best form to use for developing auto-segmentation pipelines, and other applications that want to load local data in 3D space. @Spelufo provided volume grid mask .csv files for Scrolls 1 and 3 have  so you can just download the grids that actually have the scroll in them.
 
 *The volume grids can be downloaded with the download_vol_grid_sx.py files. If the masked .csv is available I recommend you use that option when running the file.* 
-### .obj file to volume grid masks
-I have also developed code to identify which volume cubes contain a segment from the .obj file, and create a .csv mask, so you can just download volume cubes that have a particular segment in them. This may be useful for getting training or testing data for auto-segmentation pipelines without downloading all the cubes. Details for how to use will be in the [Vesuvius Data Download](https://github.com/JamesDarby345/VesuviusDataDownload) github repo README.md file.
+### .obj file to volume grid mask
+I have also developed code and included in this repo to identify which volume cubes contain a segment from the .obj file, and create a .csv mask, so you can just download volume cubes that have a particular segment in them. This may be useful for getting training or testing data for auto-segmentation pipelines without downloading all the cubes. To use it, download the .obj file for a segment (you can get a .obj either individually by clicking the file in the dl.ash2txt.org, or specifying obj when downloading a segment and its layers with the segment download scripts with this repo). Then in the Volume_Cube_Masks folder of this repo, open the obj_to_cube_mask.py file, and edit teh file_path to point to the .obj file. Then run obj_to_cube_mask.py. It will create a .csv file called {segment_id}_grid_mask.csv ex: 20231210121321_gird_mask.csv. Then in the download_vol_grids_sx.py file for the scroll the segment is from, edit the mask_csv_file variable to point to this newly created csv mask. Then run the download_vol_grids_sx.py file, specifying masked when asked in the command line. Now you will just download a smaller subset of the volume grids that contain the segment. The csv provides the x,y,z coordinates of the 500x500x500 voxel volume grids that contain vertices from the segment .obj file.
+
+_Note that this was only test on Scroll 1, if the coordinates are different on the other scrolls, it may not produce the correct mask, I will get around to testing this eventually, but if you run into an issue, let me know with a github issue or a message on discord, im @james darby on the Vesuvius Server_
 
 ## Segments
 Segments are what we hope to automate the creation of. They are virtually unrolled and flatten sections, or segments, of the scrolls from the Volumes. Right now the segments represent intense manual human effort. They have a number of files, but the most important are the layers .tif stack, which is what ink detection models will do inference on.
