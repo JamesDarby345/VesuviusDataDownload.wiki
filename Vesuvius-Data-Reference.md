@@ -8,7 +8,7 @@ Before proceeding, you must agree to the data license to be provided the [login 
 **[Explanation of data](#explanation-of-data)**
   - Explains the different forms of the Vesuvius scan data and some of their use cases
   - Currently includes discussion of:
-      - [Volumes & Masked Volumes](#volumes-&-masked-volumes)
+      - [Volumes and Masked Volumes](#volumes-and-masked-volumes)
       - [Volume Grids](#volume-grids)
       - [Segments](#segments)
       - [Fragments](#fragments)
@@ -28,7 +28,7 @@ Before proceeding, you must agree to the data license to be provided the [login 
 
 The following is an explanation of what the data is, and what it is used for, but more details about the data are available on the [data page](https://scrollprize.org/data) of the challenge website.
 
-## Volumes & Masked Volumes
+## Volumes and Masked Volumes
 The Volumes are the stacked 2D .tif files, or the 'raw' data. This is the default way to download the data. They are called volumes, because each pixel in the image actually represents a value from 3D space from the CT scan, so it is actually called a voxel! Each pixel in the volume is representing a part of the scroll a specified number of um (micrometers) wide, tall, and deep. We just represent this as a 2D image pixel. Each Scan has the um resolution used detailed below in the Scroll section. They are best for 2D tasks where loading the entire 'face' of the scroll at a time makes sense, like when using [Volume Cartographer](https://github.com/spacegaier/volume-cartographer). There are also masked versions of Scrolls 1 & 2, which use lossless lzw compression, thus taking less space (about 1/2 as much), but take longer to load into RAM due to the compression, negatively effecting responsiveness. 
 
 Here are examples of a volume, and a masked volume from scroll 1.<br>
