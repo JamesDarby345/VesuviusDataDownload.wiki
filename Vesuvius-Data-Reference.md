@@ -10,9 +10,9 @@ Before proceeding, you must agree to the data license to be provided the [login 
   - Currently includes discussion of:
       - [Volumes & Masked Volumes](#volumes-&-masked-volumes)
       - [Volume Grids](#volume-grids)
-      - [Segments](segments)
-      - [Fragments](fragments)
-      - [ID numbers](id-numbers)
+      - [Segments](#segments)
+      - [Fragments](#fragments)
+      - [ID numbers](#id-numbers)
 
 **[What community created tools do what](#what-community-created-tools-do-what)**
   - A brief discussion with links to a small subset of the community created tools & projects for different use cases
