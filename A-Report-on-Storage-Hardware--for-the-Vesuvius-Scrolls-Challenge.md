@@ -76,7 +76,7 @@ Usually x16 slots are reserved for a GPU as they need fastest access, and most c
 
 Thus if you inspect your motherboard, or ideally check its spec sheet and you discover you have a free M.2 slot, or an occupied one that could be upgraded in capacity, that is the easiest path (though changing your OS boot drive, if that SSD has your OS on it, is a bit of extra work). We will talk later about M.2 SSD's advantages and limitations.  If you have an unoccupied PCIe slot, you can use that as well, as the storage form factors we will discuss (including M.2) are possible to turn into PCIe compatible devices with fairly affordable adapter cards. 
 
-So if you have an internal port and dont want the portability of external ports, or the knowledge of the different types and standards, you can skip to the [storage device discussion](#storage-devices).
+So if you have an internal port and don't want the portability of external ports, or the knowledge of the different types and standards, you can skip to the [storage device discussion](#part-2-storage-devices).
 
 # External Ports
 If you inspected your motherboard and didn't find any free M.2 or PCIe slots, or your motherboard is simply un-accessible as you are using a laptop or pre-built, unopenable solution, or you want to be able to transfer the data around and use it on different machines, external ports are the next best option. 
@@ -128,7 +128,7 @@ The thunderbolt cables will be a bit chunkier than the average usb-c cable, and 
 
 <img width=350 alt="thunderbolt cables" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/a26525e0-4344-452a-bf5b-39ffe16987c9>
 
-# Storage Devices
+# Part 2: Storage Devices
 Now that we know which connection we are going to use, we should choose a Storage device capable of saturating the connection to get closer to the maximum speed. The 4 main types i'll discuss are HDD's, SATA SSD's, M.2 SSD's and U.2 SSD's.
 
 ## HDD
