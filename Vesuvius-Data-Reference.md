@@ -117,7 +117,7 @@ Volume Cartographer (VC) is the best tool for 2D segmentation & flattening tools
 The CT scan outputs of the scrolls that have been released, used for segmenting to make segments, flatten portions, that then ink detection models will detect ink on, so we can read the scrolls!!!
 
 #### Note on the reported file sizes
-The file sizes are the reported size on disk from an APFS (Apple File System) formatted SSD. When you download the data, you may see slight variations in reported file size, but they will be usually lower. APFS adds additional file size for data integrity, journaling and metadata to enable Quality of Life features that other formats don't have, so take these sizes as approximate worst case bounds.
+The file sizes are the reported size on disk from an APFS (Apple File System) formatted SSD. When you download the data, you may see slight variations in reported file size, but they will usually be lower. APFS adds additional file size for data integrity, journaling and metadata to enable Quality of Life features that other formats don't have, and reports Bytes with base-10 prefixes, instead of base-2 prefixes, so take these sizes as approximate worst case bounds.
 
 ## 2019 Scans
 
@@ -143,7 +143,7 @@ The file sizes are the reported size on disk from an APFS (Apple File System) fo
 **Masked Volumes:**
   - Tif size: 35-70MB
   - Total Tifs: 14375
-  - Total size: ~990GB
+  - Total size: ~993GB
 
 # Scroll 2: PHerc Paris 3
 <img src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/76390918-68a1-450f-8cec-4c712d782427" width=400><br>
@@ -161,7 +161,7 @@ The file sizes are the reported size on disk from an APFS (Apple File System) fo
 
 **Volume Grids:**
   - Grid Tif size: 238MB
-  - Total grids: 14616
+  - Total grids: 12880
   - Total size: ~3.5TB
 
 **Masked Volumes:**
@@ -183,13 +183,13 @@ The file sizes are the reported size on disk from an APFS (Apple File System) fo
 
 **Volume Grids:**
   - Grid Tif size: 238MB
-  - Total grids: 1564
-  - Total size: ~33GBB
+  - Total grids: 1056
+  - Total size: ~251 GB
 
 **Masked Volumes:**
   - Tif size: 142-148MB
   - Total Tifs: 1609
-  - Total size: ~240GB
+  - Total size: ~240 GB
 
 ## 2023 Scans
 
@@ -266,9 +266,8 @@ Total Size: ~257GB
 
 
 # Fragments
-Small pieces of scroll that are broken off that have been scanned, allowing us to use them as ground truth as the surface level ink is visible to the naked eye, or if not, infrared cameras. The fragments have .tif stacks, like the segments from the scrolls, for the surface volume, and an ink_label.png which has been aligned to the scan to serve as a label.
 
-# Fragment 1: PHerc Paris 2 Fr47<br>
+# Fragment 1: PHerc Paris 2 Fr47
 <img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/ccd287c3-e40e-4ec7-882e-0c96aded5779 width=200><br>
 **Fragment 1, 54keV, 3.2um**
 ---
