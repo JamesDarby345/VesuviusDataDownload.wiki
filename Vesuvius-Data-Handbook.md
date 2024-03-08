@@ -43,7 +43,7 @@ PDF: [Vesuvius Data Handbook.pdf](https://github.com/JamesDarby345/VesuviusDataD
 **Masked Volumes:**
   - Tif size: 35-70MB
   - Total Tifs: 14375
-  - Total size: ~990GB
+  - Total size: ~993GB
 
 # Scroll 2: PHerc Paris 3
 <img src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/76390918-68a1-450f-8cec-4c712d782427" width=400><br>
@@ -61,7 +61,7 @@ PDF: [Vesuvius Data Handbook.pdf](https://github.com/JamesDarby345/VesuviusDataD
 
 **Volume Grids:**
   - Grid Tif size: 238MB
-  - Total grids: 14616
+  - Total grids: 12880
   - Total size: ~3.5TB
 
 **Masked Volumes:**
@@ -83,13 +83,13 @@ PDF: [Vesuvius Data Handbook.pdf](https://github.com/JamesDarby345/VesuviusDataD
 
 **Volume Grids:**
   - Grid Tif size: 238MB
-  - Total grids: 1564
-  - Total size: ~33GBB
+  - Total grids: 1056
+  - Total size: ~251 GB
 
 **Masked Volumes:**
   - Tif size: 142-148MB
   - Total Tifs: 1609
-  - Total size: ~240GB
+  - Total size: ~240 GB
 
 ## 2023 Scans
 
