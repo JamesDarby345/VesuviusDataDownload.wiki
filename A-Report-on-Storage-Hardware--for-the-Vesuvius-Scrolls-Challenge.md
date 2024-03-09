@@ -165,13 +165,16 @@ The image on the left shows the benchmarked performance of an M.2 NVMe SSD in an
 
 This chart shows performance curves of two M.2 NVMe SSD's. You will see that they start off writing blazingly fast, then drop to a much lower rate, then drop even further. The SLC dynamic cache is one of two factors as to why this drop in performance is happening, but the SLC cache should be able to sustain higher performance for more than a few seconds. 
 
-The other major confounding factor is that SSD's organize their cells and what data will go where and with as SLC or TLC etc with a controller chip. This controller chip can get hot and easily cause thermal throttling under sustained loads. 
+## SSD Cooling
+The other major confounding factor is that SSD's organize their cells and what data will go where and with as SLC or TLC etc with a controller chip. This controller chip can get hot and easily cause thermal throttling under sustained loads, drastically reducing performance. This is especially prevalent in the most common M.2 SSD form factor. 
 
 As I didn't have a proper cooling solution, I explored this in a very dangerous, risky way. I benchmarked performance of my external SSD uncooled, and cooled, by putting it in a plastic bag and submerging it in a pot of water. 
 
-<img width=700 alt"Forbidden water cooling" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/3e63817b-cdfe-443b-812d-a6ccbb61e58e>
+<img width=500 alt="Forbidden water cooling" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/3e63817b-cdfe-443b-812d-a6ccbb61e58e>
+
 This was a surprisingly effective cooling technique due to waters extremely high heat capacity. But don't do this, just buy a usb controlled fan, it cooled the enclosure well enough and doesn't introduce catastrophic failure risk.
-<img width=700 alt="Recommended fan cooling" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/634114d3-47b6-4cf9-b464-0ec42f2e4695>
+
+<img width=500 alt="Recommended fan cooling" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/634114d3-47b6-4cf9-b464-0ec42f2e4695>
 
 But if you are curious, have a risk tolerance that is a bit too high like me, you can read the forbidden cooling technique section below which tells my story of me using the 'water pot cooling technique' as I dubbed it, how I almost short circuited my 8TB SSD, and what I learned so you can use this technique as safely as possible. But no really, just buy a cheap [fan](https://www.amazon.ca/dp/B08ZSJFNMS?psc=1&ref=ppx_yo2ov_dt_b_product_details) to use during heavy write loads with external SSD enclosures.
 
