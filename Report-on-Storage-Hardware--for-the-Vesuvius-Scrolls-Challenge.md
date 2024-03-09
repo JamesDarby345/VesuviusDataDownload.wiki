@@ -70,7 +70,7 @@ They come in a few important varieties and generations that determine their pote
 
 Something to note is that some PCIe slots can look like a x16 slot, but actually only have 8, or fewer lanes, so be sure to check the spec sheet, or the note on the motherboard itself to get the actual lane count. This is done so that x16 devices can still be installed, but operate at half, or less, of their advertised speed, not to trick you. Also note that putting a x4 device in a x8 or x16 slot will not improve performance, as a x4 device is only capable of using 4 lanes.
 
-Usually x16 slots are reserved for a GPU as they need fastest access, and most consumer motherboards only have 1 or maybe 2 x16 slots. M.2 SSD's, a common storage option choice, though in a different form factor and with a different connector, also use the PCIe technology. M.2's are also be listed as 3rd, 4th, or even 5th generation, but the M.2 slot is set at 4 lanes. This is because it is hard to get SSD technology that can saturate, or effectively use more than 4 slots, though as we will see, not impossible (though expensive). Below is an example of an M.2 slot on a motherboard.
+Usually x16 slots are reserved for a GPU as they need fastest access, and most consumer motherboards only have 1 or maybe 2 x16 slots. M.2 SSD's, a common storage option choice, though in a different form factor and with a different connector, also use the PCIe technology. M.2's are also be listed as 3rd, 4th, or even 5th generation, but the M.2 slot is limited to maximum (and almost always) 4 lanes. This is because it is hard to get SSD technology that can saturate, or effectively use more than 4 slots, though as we will see, not impossible (though expensive). Below is an example of an M.2 slot on a motherboard.
 
 <img width=700 alt="M.2 slot example" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/bdfbde49-70b9-493b-8731-30f7ac07fbaf>
 
@@ -239,6 +239,9 @@ But I would not recommend doing this, as mentioned, I also got a [usb-controlled
 ---
 
 If you want to know even more SSD terms, check out this SSD dejargonizer [article](https://www.pcmag.com/news/buying-a-solid-state-drive-20-terms-you-need-to-know) from PC mag.
+## SSD types and form factors
+
+The following sections will discuss the different types of SSD's, their form factor, and their advantages and disadvantages. We will cover SATA SSD's, as well as NVMe SSD's in the M.2 and U.2 and briefly mention E.2.
 ## SATA SSD's
 
 ## NVMe SSD's
@@ -247,6 +250,7 @@ Cost for capacity vs cell layout. TLC is M.2 Standard with SLC cache
 Controller/chip performance kneecapping.
 Note on 3D NAND
 ## M.2 SSD
+- E.2 SSD
 ## U.2 SSD
 
 ## RAID
