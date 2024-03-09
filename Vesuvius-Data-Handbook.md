@@ -1,4 +1,4 @@
-PDF: [Vesuvius Data Handbook.pdf](https://github.com/JamesDarby345/VesuviusDataDownload/files/14481239/Vesuvius.Data.Handbook.pdf)
+Spreadsheet version: [Vesuvius Data Spreadsheet](https://docs.google.com/spreadsheets/d/1k-7HUyPSsE_Or-In-OrkbsXCLfPm1NTHj6vGvmH80R4/edit?usp=sharing) No pictures :(
 
 # Table of Contents:
 
