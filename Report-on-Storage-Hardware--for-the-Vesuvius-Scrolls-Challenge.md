@@ -166,8 +166,49 @@ The image on the left shows the benchmarked performance of an M.2 NVMe SSD in an
 This chart shows performance curves of two M.2 NVMe SSD's. You will see that they start off writing blazingly fast, then drop to a much lower rate, then drop even further. The SLC dynamic cache is one of two factors as to why this drop in performance is happening, but the SLC cache should be able to sustain higher performance for more than a few seconds. 
 
 ## SSD Cooling
-The other major confounding factor is that SSD's organize their cells and what data will go where and with as SLC or TLC etc with a controller chip. This controller chip can get hot and easily cause thermal throttling under sustained loads, drastically reducing performance. This is especially prevalent in the most common M.2 SSD form factor. 
+The other major confounding factor is that SSD's organize their cells and what data will go where and with as SLC or TLC etc with a controller chip. This controller chip can get hot and easily cause thermal throttling under sustained loads, drastically reducing performance. This is especially prevalent in the most common M.2 SSD form factor as it is especially dense.
 
+Now SSD controllers don't need as much cooling as a CPU or GPU, but ensuring they have a heat sink and a fan to move air over their heat sink when under heavy continuous read or write loads helps the SSD perform at higher rates for longer as the controllers SLC Cache implementation should be the limiting factor, not the SSD controller overheating. 
+
+I ran some tests with large file transfers with a M.2 SSD and a usb 4, (thunderbolt 4 compatible, not thunderbolt 4) rated external enclosure uncooled, and with cooling which produced a stark difference. Though these results are limited to the instability of the enclosure I used with a 8TB SSD, I will explain later. 
+
+I go a bit into the weeds here, so if you want you can skip to the [SSD Cooling Conclusion](#ssd-cooling-conclusion)
+
+**Cooled test with 8TB drive**
+
+![water_pot_method_start](https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/69d09dfb-1e41-4e48-8f0b-9f90bad38812)
+![water_pot_still_going400+GB](https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/11902986-b20b-4270-8062-cf310b7085fa)
+
+The first image shows the rclone rate at the start of the large write, at 1.229 GiB/s, quite fast. The second image shows the rate as 758 MiB/s after transferring over 400GB of data. This shows the performance did drop substantially, but maintained a reasonably high level until completion. 
+
+I don't have uncooled results with the 8TB drive because, the HyperDrive enclosure advertised itself as compatible with SSD's up to 16TB (though I couldn't find a 16TB M.2 ssd) and the product page didn't mention any limits, as I remember specifically looking for one as I had got a cheap enclosure that in the fine print only was compatible with 2TB SSD's, so I was on the lookout. There was no listed limit so I got the enclosure. Then when writing uncooled, around 200GB in, the drive would get really hot and disconnect itself. MacOS then refused to mount it again. I had to go plug it into a windows computer with a lower standard usb-c cable, as windows wouldn't pick up the thunderbolt cable for some reason, and it would detect the drive, tell me there was a problem, and scan and fix it in a few seconds, then I could plug it back into my mac and it would work again. Obviously this is very suboptimal. Cooling the drive prevented this from happening. Now this is probably the enclosures fault, or perhaps the SSD's as 8TB sizes are on the edge of M.2's capabilities, but cooling it resolved the issue. I then later checked the product page again, and a new picture had appeared in that week, now only claiming it was compatible with up to 4TB M.2 SSD's...
+
+The ad:
+
+<img width=400 alt="16TB false advertising" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/b654e9c3-e094-4130-9e91-2c325ced2306>
+
+The reality:
+
+<img width=400 alt="4TB actual spec" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/c233b880-7e25-4d5a-9867-89e75b8204e1>
+
+Though additional cooling stabilized the enclosure with the 8TB SSD, and perhaps a driver update in the future could fix it, I was a little peeved at being duped here. I will talk more about external M.2 SSD enclosures later, but I would heisatently recommend the [Zike Drive](https://ziketech.com/products/zikedrive-worlds-first-and-fastest-usb4-ssd-drive?variant=42809341608097) as they list 8TB and 16TB in the spec sheet, which hopefully the engineers wrote instead of the marketing team. It also looks to have a better cooling design, with or without a supplemental fan. Though I would still recommend a fan for large writing loads. The issue is I haven't found a video review trying it out with a 8TB+ SSD and writing TB's of data at a time. 
+
+After finding out the hyperdrive enclosure only really worked with 4TB SSD's, I sourced one to test it, and the 4TB M.2 SSD worked much better than the 8TB one, even reading and writing much faster without a fan, and obviously not crashing out as described. 
+
+<img width=586 alt="initial 4TB write speed" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/e483fd0c-d974-41b3-914a-3964a419515b>
+<img width="586" alt="4TB_finish_write_Speed" src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/dea13e06-0e12-4021-8fef-ded5efa39f81">
+
+Above is the initial, and stabilized 4TB SSD write speeds under load with the external hyperdrive SSD enclosure.
+
+Thus if you want an external SSD enclosure, I can only recommend using up to 4TB M.2 SSD's with it, but they are much cheaper per TB anyway, faster in real world conditions, more stable. 4TB is enough for an entire scroll anyway, but 4TB isn't enough to store Scroll 3 or 4 in the volume cubes, and then do some operation that requires you to store another copy, so there are limitations to this solution.
+
+TLDR there are reasonably priced usb4/thunderbolt4 capable external M.2 SSD enclosures capable of reading and writing around 3500MB/s such as the hyperdrive and zike drive, but I can only confirm that they are stable and hit that performance cap with 4TB or less SSD's as of march 2024. The zike drive and other solutions are untested at higher than 4TB SSD's. I also suggest additional cooling with a fan for heavy write loads, like copying a scroll to the drive. A full list of external M.2 SSD enclosure using the latest ASM2464PD controller that should be able to saturate a 40 Gbps Thunderbolt 3 & 4 or USB4 connection is available [here](https://dancharblog.wordpress.com/2024/01/01/list-of-ssd-enclosure-chipsets-2022/).
+
+### SSD Cooling Conclusion
+Cooling your SSD definitely makes a difference for how long it can perform at higher speeds when under large (>200GB) write loads, a simple additional fan seems, or heatsink if it is in a case with air cooling, should suffice for the SSD cooling requirements. M.2 SSD's seem stable in up to 4TB sizes, with 8TB sizes offered with some substantial speed penalties(they are still fast though), & potential reliability concerns with enclosures.
+
+[skip optional section](#sata-ssds)
+### Optional: how I tested the external drives with cooling, without a fan...
 As I didn't have a proper cooling solution, I explored this in a very dangerous, risky way. I benchmarked performance of my external SSD uncooled, and cooled, by putting it in a plastic bag and submerging it in a pot of water. 
 
 <img width=500 alt="Forbidden water cooling" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/3e63817b-cdfe-443b-812d-a6ccbb61e58e>
@@ -191,7 +232,7 @@ Using these learnings and this protocol, I was able to confirm that a cooled SSD
 
 But I would not recommend doing this, as mentioned, I also got a [usb-controlled fan](https://www.amazon.ca/dp/B08ZSJFNMS?psc=1&ref=ppx_yo2ov_dt_b_product_details) and this cooled the SSD sufficiently, without the risk of dramatic tech episodes.
 
-
+---
 
 If you want to know even more SSD terms, check out this SSD dejargonizer [article](https://www.pcmag.com/news/buying-a-solid-state-drive-20-terms-you-need-to-know) from PC mag.
 ## SATA SSD's
