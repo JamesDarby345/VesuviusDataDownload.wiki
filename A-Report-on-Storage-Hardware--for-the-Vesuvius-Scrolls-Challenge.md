@@ -129,15 +129,80 @@ The thunderbolt cables will be a bit chunkier than the average usb-c cable, and 
 <img width=350 alt="thunderbolt cables" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/a26525e0-4344-452a-bf5b-39ffe16987c9>
 
 # Part 2: Storage Devices
-Now that we know which connection we are going to use, we should choose a Storage device capable of saturating the connection to get closer to the maximum speed. The 4 main types i'll discuss are HDD's, SATA SSD's, M.2 SSD's and U.2 SSD's.
+Now that we know which connection we are going to use, we should choose a Storage device capable of saturating the connection to get closer to the maximum speed. A discussion the applicable storage types will follow
+
+## Confounding factors
+Storage devices controllers
+What are NAS's <- a computer whose job it is to store and serve data to other computers.
+NAS controllers
+What is RAID
+Connections
 
 ## HDD
+Hard disk drives are those disks that spin around to read the data. They are the slowest storage form as they physically need to move to position the disk so the arm can read the data. Their advantage is that you can find them in large capacities at the cheapest prices of any of the storage forms, but with the fastest HDD on the market, the Seagate's Exos 2X18 HDD, only theoretically capable of 524MB/s, so more like 250MB/s in the real world, and the average HDD performs at around 80-160MB/s. Taking the example of serving a single 250MB volume from the beginning, a HDD will only be able to serve that in around 1 second in a realistic best case scenario. They have significant drawbacks when working with this much data due to the latency they introduce. Though some modern HDD's like the Seagate Exos 2X18 also include moderately sized SATA SSD caches, which can speed up some retrieval requests if the data you request ends up in that cache. If you are ok with the additional annoyance and friction of the lowest read/write times, HDD's offer the highest capacity per dollar. 
+
+A recommended setup to store all of the scrolls would be either one large 24TB [Seagate Exos X18](https://www.amazon.ca/Seagate-Exos-ST14000NM000J-Hard-Drive/dp/B09DVS8LDW/ref=asc_df_B09DVS8LDW/?tag=googleshopc0c-20&linkCode=df0&hvadid=579033760296&hvpos=&hvnetw=g&hvrand=17276357456335899284&hvpone=&hvptwo=&hvqmt=&hvdev=c&hvdvcmdl=&hvlocint=&hvlocphy=9000414&hvtargid=pla-2006370371693&mcid=c9d5f34b0d433945aa273ea1193318ef&th=1) or similar HDD, or buy two smaller 14TB ones and RAID 0 them with a NAS, or in your computer, that has two or more 3.5inch bays that is capable of supporting at least USB 3.0 (5 Gbps) speeds to further push read write performance towards the theoretical ceiling. An example of a NAS that can support this is the [QNAP TR-002](https://www.qnap.com/en-us/product/tr-002), as it has 2 3.5 inch SATA bays which should be compatible with HDD's, offers USB 3.2 or 10Gbps connectivity and has RAID 0 configurations available. The thing to remember with a NAS is that the chip on them is a massive potential bottleneck, and getting more expensive ones with better hardware is the only way to alleviate that. [This video](https://www.youtube.com/watch?v=a4zSiqL3_xs) goes through some good 2-bay NAS's.
+
+The most important thing here is to make sure the connection is not the bottleneck (so USB 3.0, or 5 Gbe ethernet or better), we want the HDD or NAS controller to be the bottleneck as those are the expensive parts. The main benefit is that you could easily get all the scrolls, segments and fragments on external HDD's for well under $1000 usd, and even less if you already have the HDD Bays available.
+
+_Disclaimer: this is my best guess, I haven't bought or tested any of these products so cannot comment, let alone guarantee on actual real world read/write speeds attainable. They vary by device and OS a bit anyway._
+
 ## SSD Intro
-## SATA
+There are more form factors and standards of SSD's than HDD's, and we will go through the relevant ones to the Vesuvius Challenge. The first broad split is between SATA and NVMe SSD's. But first we will explore some of the key components of SSD's so we can understand their benefits and limitations
+
+SSD's, or Solid State Drives, don't use moving disks, but instead use NAND flash memory cells. This means they are solid and don't move when operating, so Solid State is a pretty descriptive name. The NAND cells store the actual data, and are used in four common ways. A NAND cell can be used as a SLC (Single Layer Cell), MLC (Multi-Layer Cell), TLC (Tri-Layer Cell), or QLC (Quad-Layer) cell. A SLC stores only one piece of information per cell, but is the easiest to write to, so they are the fastest type, but with lower capacity. The MLC, TLC, & QLC store 2, 3 or 4 bits of information each, allowing for higher storage density and therefore more capacity each, but lower write performance as well. The read performance of each type is fairly similar. A NAND cell doesn't have to be set as a single type, as modern NAND cells can be dynamic, acting as a SLC at one point and becoming a TLC later etc. Some SSD's may advertise that they have a SLC cache, meaning some of their NAND cells are set aside as static SLC cells to write to faster. 
+
+More modern SSD's typically use dynamic caches, meaning when writing they use all their available cells as SLC to write to. Then later on when the SSD is idle and no longer writing, it will rearrange all these SLC cells into the more dense MLC, TLC, or QLC cells. This is why your SSD may heat up when you are not using it, it is packing its data more efficiently so the next write can be faster. This SLC dynamic cache increases write performance, but only as long as there are empty cells to use when writing. 
+
+This causes two problems for the Vesuvius Scroll Challenge. If you fill up a SSD with the TB's of scroll data, suddenly there is a lot less dynamic SLC cache to work with, so the write speed lowers. Secondly, when writing TB's of data at one time, like copying a scroll onto an external SSD drive, we can saturate, or fill up all the cells allocated to be SLC cells. Both of these situations result in the same thing, the drive now has to write new data as MLC, TLC, or QLC (or rearrange old data to those) instead of writing to SLC, which drastically reduces the write speeds. 
+
+<img width=350 alt="fresh_8TB_SSD_benchmark" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/6ad3ce3c-8e36-4a33-b6d8-896617c046a2>
+<img width=350 alt="near_capacity_8TB_SSD_benchmark" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/1916d376-d93f-4aea-afd9-5f6dba0c6044>
+
+The image on the left shows the benchmarked performance of an M.2 NVMe SSD in an external enclosure when new and nearly empty. The image on the right shows the same SSD and enclosure performance when nearly full, you will notice that the sequential write speeds are only 1/3rd of what they originally were. 
+
+<img alt="M.2 uncooled endurance" width=500 src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/fa5be320-aa00-4855-8a88-143ab553fce4>
+
+This chart shows performance curves of two M.2 NVMe SSD's. You will see that they start off writing blazingly fast, then drop to a much lower rate, then drop even further. The SLC dynamic cache is one of two factors as to why this drop in performance is happening, but the SLC cache should be able to sustain higher performance for more than a few seconds. 
+
+The other major confounding factor is that SSD's organize their cells and what data will go where and with as SLC or TLC etc with a controller chip. This controller chip can get hot and easily cause thermal throttling under sustained loads. 
+
+As I didn't have a proper cooling solution, I explored this in a very dangerous, risky way. I benchmarked performance of my external SSD uncooled, and cooled, by putting it in a plastic bag and submerging it in a pot of water. 
+
+<img width=700 alt"Forbidden water cooling" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/3e63817b-cdfe-443b-812d-a6ccbb61e58e>
+This was a surprisingly effective cooling technique due to waters extremely high heat capacity. But don't do this, just buy a usb controlled fan, it cooled the enclosure well enough and doesn't introduce catastrophic failure risk.
+<img width=700 alt="Recommended fan cooling" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/634114d3-47b6-4cf9-b464-0ec42f2e4695>
+
+But if you are curious, have a risk tolerance that is a bit too high like me, you can read the forbidden cooling technique section below which tells my story of me using the 'water pot cooling technique' as I dubbed it, how I almost short circuited my 8TB SSD, and what I learned so you can use this technique as safely as possible. But no really, just buy a cheap [fan](https://www.amazon.ca/dp/B08ZSJFNMS?psc=1&ref=ppx_yo2ov_dt_b_product_details) to use during heavy write loads with external SSD enclosures.
+
+## The forbidden water pot cooling technique
+The technique, as picture above is to put your external SSD enclosure in a plastic bag, then submerge it in a pot of water. This does effectively cool the SSD and I used it while downloading the data with a cheaper enclosure that didn't have much metal and got really hot. It went fine for a few hours but around 5 hours in when I went to check it, the water had warmed up quite a bit so I changed it with new colder water. The next time I came back I noticed some condensation in the bag and aborted. No damage was done, but I should've stopped there, or at least figured out why, but I thought, oh maybe the bag was too thin and some water go through somehow, but that wasn't the case as I found out. The next time I used the technique was to see if thermal throttling was causing the slower performance. So I thought, use a thicker bag and it should be good, so I got a much thicker, and larger freezer ziploc. Also the water gets warm eventually so, use colder water so that takes longer. Both of these decisions, though perhaps logical with the understanding I had at the time where both exceptionally bad ideas. The condensation I had noted in the bag before hand was exactly that, condensation, not water that had gone through the plastic somehow.
+
+Condensation forms when warmer air is cooled to below its dew point and some of the water molecules become water droplets. Using the larger bag had allowed there to be more air in the bag, and the colder water cooled the enclosure, and the air in the bag so much that when I came back 10 minutes after starting, there was a good inch of water in the bag! I thought it must of had a leak but after frantically extracting the enclosure and SSD, the bag upon inspection was water tight. The larger amount of air and drastic cooling had caused this enormous amount of condensation. Now the external drive did have an IP55 Water resistance rating, but that may of only been with the rubbery case on, and I had taken it off thinking it would slow down the cooling with the water, and that rating was probably meant for splashes not sitting in an inch of water for minutes at a time. Upon opening the enclosure, water had penetrated into the enclosure and was sitting directly on the M.2 slot connection and SSD, and may of been there while under operation. 
+
+At this point I thought I must of short circuited the enclosure, and probably the SSD as well, but the only thing to do was to let it dry out and see what happened. A few hours later I got inpatient as this was weighing on my mind as to how stupid I could've been to think putting an SSD into a pot of water was a good idea and the uncertainty was weighing on me. I tried plugging in the enclosure without the SSD in it and heard electrical sounding crackle, like an electric fly swatter finding its target. I thought that surely the enclosure was done for, and if it wasn't before, it certainly was now. But the next morning, in a solemn mood I put the enclosure back together with the SSD to confirm its status as dead, and by some miracle it worked!?!
+
+Now surly after this episode you think I wouldn't try again, but I still needed to know if thermal throttling was affecting the performance. So I researched condensation and came up with a protocol to prevent it. First, use as small a bag as possible,and push as much air out of it so it is stuck against the enclosure as much as possible. This reduces the amount of air, and moisture in the bag that produces the condensation in the first place. Secondly, use lukewarm, ideally room temperature water. The condensation is risk is from the air in the bag getting too cold, so if the water is air temperature already, and only going to get warmer throughout operation, condensation should not occur. And finally, inspect the bag beforehand to make sure it actually is water tight, and ideally use a water resistant enclosure, with all the pieces on it. 
+
+Using these learnings and this protocol, I was able to confirm that a cooled SSD was able to perform at higher speeds for longer than an uncooled one! I will present the findings in the next section.
+
+But I would not recommend doing this, as mentioned, I also got a [usb-controlled fan](https://www.amazon.ca/dp/B08ZSJFNMS?psc=1&ref=ppx_yo2ov_dt_b_product_details) and this cooled the SSD sufficiently, without the risk of dramatic tech episodes.
+
+
+
+If you want to know even more SSD terms, check out this SSD dejargonizer [article](https://www.pcmag.com/news/buying-a-solid-state-drive-20-terms-you-need-to-know) from PC mag.
+## SATA SSD's
+
+## NVMe SSD's
+### NAND flash SLC, MLC, TLC, QLC & SSD write times under load; Static & Dynamic
+Cost for capacity vs cell layout. TLC is M.2 Standard with SLC cache
+Controller/chip performance kneecapping.
+Note on 3D NAND
 ## M.2 SSD
 ## U.2 SSD
 
 ## RAID
+
 
 # Storage Device External Enclosures/NAS
 
