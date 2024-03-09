@@ -205,15 +205,19 @@ Thus if you want an external SSD enclosure, I can only recommend using up to 4TB
 TLDR there are reasonably priced usb4/thunderbolt4 capable external M.2 SSD enclosures capable of reading and writing around 3500MB/s such as the hyperdrive and zike drive, but I can only confirm that they are stable and hit that performance cap with 4TB or less SSD's as of march 2024. The zike drive and other solutions are untested at higher than 4TB SSD's. I also suggest additional cooling with a fan for heavy write loads, like copying a scroll to the drive. A full list of external M.2 SSD enclosure using the latest ASM2464PD controller that should be able to saturate a 40 Gbps Thunderbolt 3 & 4 or USB4 connection is available [here](https://dancharblog.wordpress.com/2024/01/01/list-of-ssd-enclosure-chipsets-2022/).
 
 ### SSD Cooling Conclusion
-Cooling your SSD definitely makes a difference for how long it can perform at higher speeds when under large (>200GB) write loads, a simple additional fan seems, or heatsink if it is in a case with air cooling, should suffice for the SSD cooling requirements. M.2 SSD's seem stable in up to 4TB sizes, with 8TB sizes offered with some substantial speed penalties(they are still fast though), & potential reliability concerns with enclosures.
+Cooling your SSD definitely makes a difference for how long it can perform at higher speeds when under large (>200GB) write loads, a simple additional fan as pictured [here](#recommended-fan-cooling), or heatsink if it is in a case with air cooling, should suffice for the SSD cooling requirements. M.2 SSD's seem stable up to 4TB sizes, with 8TB sizes offered, but with some substantial speed penalties(they are still fast though), & potential reliability concerns with enclosures.
 
 [skip optional section](#sata-ssds)
 ### Optional: how I tested the external drives with cooling, without a fan...
 As I didn't have a proper cooling solution, I explored this in a very dangerous, risky way. I benchmarked performance of my external SSD uncooled, and cooled, by putting it in a plastic bag and submerging it in a pot of water. 
 
+### Forbidden water cooling
+
 <img width=500 alt="Forbidden water cooling" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/3e63817b-cdfe-443b-812d-a6ccbb61e58e>
 
 This was a surprisingly effective cooling technique due to waters extremely high heat capacity. But don't do this, just buy a usb controlled fan, it cooled the enclosure well enough and doesn't introduce catastrophic failure risk.
+
+###Recommended fan cooling
 
 <img width=500 alt="Recommended fan cooling" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/634114d3-47b6-4cf9-b464-0ec42f2e4695>
 
