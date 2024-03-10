@@ -238,25 +238,110 @@ But I would not recommend doing this, as mentioned, I also got a [usb-controlled
 
 ---
 
+### A brief note on 3D NAND
+If you see the term 3D NAND, it just means that the SSD isn't prehistoric. Essentially early SSD's laid out their NAND cells in one 2D plane. Then they ran out of room, so they stacked them on top of eachother, thus going 3D. That's all that 3D NAND means.
+
 If you want to know even more SSD terms, check out this SSD dejargonizer [article](https://www.pcmag.com/news/buying-a-solid-state-drive-20-terms-you-need-to-know) from PC mag.
+
 ## SSD types and form factors
 
-The following sections will discuss the different types of SSD's, their form factor, and their advantages and disadvantages. We will cover SATA SSD's, as well as NVMe SSD's in the M.2 and U.2 and briefly mention E.2.
+The following sections will discuss the different types of SSD's, their form factor, and their advantages and disadvantages. We will cover SATA SSD's, as well as NVMe SSD's in the M.2 and U.2 form factors and briefly mention E.2.
+
 ## SATA SSD's
+SATA SSD's use all the same parts as NVMe SSD's, having a controller and the NAND flash memory cells. SATA differs in its form factor, looking like this:
+
+<img width=400 alt="SATA Example" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/f15eb031-55a5-4373-b44b-7b48e4bcc482>
+
+They are called SATA SSD's as they use the SATA (Serial Advanced Technology Attachment) interface, the same as a typical HDD. So they can be install in a 2.5" or 3.5" HDD bay. They are an older and (hopefully) cheaper technology than the NVMe SSD's we will discuss. The downside is that the SATA connection itself is limited to 6Gbps, assuming it is the most modern SATA III, and lower if older than that. 
+
+<img width=450 alt="SATA standards" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/17710275-b94e-4640-b4c9-153c1743d0df>
+
+Due to this fairly low 6Gbps ceiling which can easily become a bottleneck, I don't consider them to be a great solution. But if you just want something noticeably faster than the average HDD drive, and reasonably priced per TB, SATA SSD's do come in pretty large sizes, like the 8TB SAMSUNG 870 QVO SATA III SSD 2.5". If you do go ahead with a SATA SSD, make sure it is at least SATA III. SATA SSD's are the middle ground between lowest price per TB and high capacity (HDD's), and best read/write performance (NVMe SSD's). Once again, under heavy write loads you may need to manage the thermal situation with some sort of additional cooling, and may/will experience slowdowns.
 
 ## NVMe SSD's
-### NAND flash SLC, MLC, TLC, QLC & SSD write times under load; Static & Dynamic
-Cost for capacity vs cell layout. TLC is M.2 Standard with SLC cache
-Controller/chip performance kneecapping.
-Note on 3D NAND
+NVMe SSD's use the NVMe (Non-Volatile Memory Express) connection standard, but are still made up of the same NAND cells and controller chips as SATA SSD's. The NVMe connection allows them to use PCIe lanes, which were explained before. This opens up far faster speeds than the SATA standard can achieve, removing the interface as the bottleneck (usually) and moving it to the SSD controller and NAND cells themselves, aka the expensive parts where we want the bottleneck to be. NVMe SSD's come in a few different form factors, and we will discuss the most common M.2 form factor as well as the E.2 and U.2 form factors.
+
 ## M.2 SSD
-- E.2 SSD
+The M.2 form factor is the most common consumer form factor, with most modern motherboards containing at least one M.2 slot. M.2 SSD's look like this: 
+
+<img width=400 alt="M.2 SSD example" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/e813fe04-b2dc-4b77-b584-2d5ed5534e53>
+
+But there are a couple things to know about M.2 SSD's and their M.2 slots. First is that picture is of the standard 2280 size, or 22mm x 80mm. M.2's can also fairly commonly come in 2260, or 2230 sizes and still fit in a typical M.2 bay. There is also the 22110 size, which is mostly used for enterprise applications and will not fit in the typical consumer bay. 
+
+The M.2 connector itself is essentially a different form a PCIe connection, though is never more than x4 slots, and the connector comes in different keys.
+
+<img width=300 alt="M.2 keys" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/6f8bdd0f-4cf8-40ec-b847-f67c6059b299>
+
+Luckily the fastest M key that uses the full 4 PCIe lanes is also the most common on motherboards, but making sure that what you buy with a M.2 connector is using the key you expect is important. Also check that the PCIe generation is what you expect so you don't end up with PCIe3x2 M.2 connector for your PCIe4x4 SSD and wondering why it's only 1/4 as fast as you are expecting.
+
+The typical Gen 4 M.2 SSD on a fully specced M.2 connector will be capable of the highest single drive read write speeds of ~7000MB/s, but this is peak speed, and the current M.2 form factor is only capable of this for a few seconds out of the gate (which usually demolishes most consumer use cases, but not ours). 
+
+M.2's are common, fast and compact, making them a solid choice, but as discussed in the SSD Intro, they are targeted for the consumer workload. This means copying maybe a few dozen GB's around at a time, not the TB's of data the Vesuvius Challenge demands. Their very compactness is working against them here as that means under heavy loads, especially write loads, they can heat up and thermal throttle. Thus they require some sort of cooling from a heat sink and airflow for the Vesuvius workloads. Also though 8TB M.2's are offered, from my testing I can only recommend going up to 4TB as the 8TB is on the edge of the technologies capability, meaning lower real world speed, potential lower reliability and all in all more headaches to use. 
+
+As we will discuss later in the enclosure part, there are solutions with RAID to use multiple M.2 SSD's together to achieve lower thermal loads, larger effective drive space, and perhaps even higher speeds.
+
+### Brief note on E.2 SSD's
+E.2 SSD's are the enterprise version of M.2 SSD's, they use the same connection but are longer and have higher capacities, and are nearly impossible to find and actually buy. The difference is, unlike consumer workloads, enterprise customers expect their storage to run near its peak speeds for far longer. This results in enterprise devices advertising lower speeds than consumer devices, but (usually) actually providing them for longer periods of operation. There are some NAS devices compatible with E.s SSD's and this may be a good solution, but I was literally unable to find s single E.2 SSD to buy in ~15 minutes of searching. 
+
 ## U.2 SSD
+We have reached the grand daddy of SSD formats, the U.2 SSD. This form factor is the one powering the majority of SSD driven data centers and has some very promising properties for the Vesuvius challenge workload. U.2 SSD's look like this: 
+
+<img width=400 alt="U.2 SSD example" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/84468c3f-d9d0-4ca4-8d5a-f10f040076be>
+
+The U.2 standard is just the connection, but in practice they only come in a 2.5" form factor, similar to SATA SSD's, but dont try to plug them into a SATA slot, they may not be compatible, and even if they are, kneecapping it to that 6Gbps rate is a tragedy if you get one of these things. U.2 SSD's can come in massive capacities, 8TB, 16TB, and maybe even 32TB or 64TB if you want to go unicorn hunting. The U.2 standard is underlaid by a PCIe x4 connection, typically either gen 3 or 4. allowing for theoretical maximum rates through the connection of 4GB/s or 8GB/s, but you wont see U.2 SSD's advertising these numbers. Instead they will take a more conservative, realistic number like 3000MB/s (3GB/s), advertise, and actually consistently deliver that! 
+
+This means they are actually slower for small transfers than M.2 SSD's that try and deliver every bit/s the PCIe slot can handle, serving a few GB's as fast as possible, but also causing massive heat build up and having to thermal throttle after only a few seconds of operation. Even with cooling their performance will degrade, and their performance gets even worse with increasing workloads, especially when uncooled. 
+
+U.2 SSD's are more steady, and heat build up is less of an issue simply due to their larger form factor, so the heat is more spread out simply due to that. Add a fan blowing over them or their heatsink and they are ready to deliver their advertised speed 24/7. A M.2 is like a sprinter, and a U.2 is like a marathoner, and the full Vesuvius Data is definitely a marathon.
+
+Now U.2 SSD's sound pretty great, but actually finding one, especially new ones, is very difficult as they are sold to enterprise customers. Instead of a buy now button, you will find a make a sales inquiry button as they are usually sold in large batches to fill up data servers. Additionally they are more expensive per TB than M.2's. Also, unless your daily driver has been running on server grade hardware, you wont have a U.2 slot ready to go. But all of these problems can be overcome.
+
+I have found that eBay has a decent selection of used U.2 SSD's, and due to U.2's high endurance, they are safer to buy used than HDD's and M.2 SSD's and less likely to fail. But still read the fine print and see if the listing lists their operating hours, TB's transferred and disk health, and compare them to the spec sheet for that model to make sure you aren't buying a drive that has been absolutely abused and is ready to fail at any moment. Buying used can also help with the batch sales issue, and reduce the cost, even below new M.2 ssd prices per TB. Below is an example of an excellent posting on eBay for a used U.2 SSD, giving all the relevant information and usage reports: 
+
+<img width=500 alt="U.2 eBay posting good example" src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/4472e713-0725-4943-805e-7018f0b23897>
+
+But that leaves one problem left with U.2. How can we actually connect it with our computer? I will discuss this in the Adapters, NAS's & External Enclosure section coming up soon.
+
+### Brief note on U.3
+If you dig into more, you may come across U.3. The U.3 standard includes cross compatibility with SATA and SAS connections, unlike U.2, but does not increase the speed or anything like that. So its less relevant to us, but if you find a good deal on U.3 hardware, its fully backwards compatible with U.2 so don't be afraid to pick it up.
+
 
 ## RAID
+As you dig deeper into storage solutions, the term RAID comes up over and over. Clarifying what it is, and how it can benefit us will be important in the next section, so here is my RAID primer with the help of chatGPT: 
 
+RAID, which stands for Redundant Array of Independent Disks, is a data storage virtualization technology that combines multiple physical disk drives into a single logical unit for the purposes of data redundancy, performance improvement, or both. RAID configurations are defined by levels, each offering a different balance of performance, redundancy, and storage capacity. Here's an overview of RAID levels 0, 1, 5, and 1+0 (also known as 10):
+
+### RAID 0 (Striping)
+**Data Striping:** In RAID 0, data is divided into blocks and each block is written to a separate disk drive. This means that the data is "striped" across the drives.<br>
+**Performance:** Offers increased performance because read and write operations can be performed on multiple disks simultaneously.<br>
+**Redundancy:** Provides no redundancy. In fact it makes failure more likely as f one disk fails, all data in the array is lost.<br>
+
+### RAID 1 (Mirroring)
+**Data Mirroring:** RAID 1 involves copying (mirroring) the same data onto two or more disks. This means each disk in the array is an exact copy of the others.<br>
+**Performance:** Read performance can be improved since the system can read different data from multiple disks simultaneously. Write performance, however, does not see a significant improvement.<br>
+**Redundancy:** Provides high redundancy. If one disk fails, data can be retrieved from another disk in the mirror set.<br>
+
+### RAID 5 (Striping with Parity)
+**Data Striping with Parity:** RAID 5 stripes data across multiple disks and also distributes parity information among the disks. Parity is a form of error checking that provides fault tolerance.<br>
+**Performance:** Offers good read performance and better utilization of disk capacity than RAID 1. Write performance can be impacted due to the overhead of calculating parity information.<br>
+**Redundancy:** Can withstand the failure of one disk without losing data, as the data can be reconstructed from the remaining disks using parity information.<br>
+
+### RAID 1+0 (or RAID 10)
+**Combination of Mirroring and Striping:** RAID 10 combines the features of RAID 1 and RAID 0. It requires at least four disks. Data is mirrored between pairs of disks (RAID 1 sets), and these sets are then striped (RAID 0).<br>
+**Performance:** Offers high performance in both read and write operations due to striping and mirroring.<br>
+**Redundancy:** Provides redundancy through mirroring. The array can withstand multiple disk failures as long as no two failed disks are part of the same mirrored pair.<br>
+
+### Vesuvius RAID Conclusions
+To use RAID, you will need multiple slots for, and of your chosen storage device. This can be a financial pro and a con, as you will probably have to pay for some sort of additional hardware to have that many slots (ideally on one board). The upside is you can buy multiple smaller drives instead of singular a big one, which usually means lower cost per TB as the larger capacity drives are usually more expensive per TB than the smaller ones and smaller drives are usually more stable and get closer to the advertised performance more often. 
+
+The concept of RAID doesn't care which storage device you RAID with, but definitely using all the same technology, and ideally the exact same drive, is strongly recommended.
+
+Looking at the RAID options above, if you are going to use RAID, I would argue that RAID 0 makes the most sense for the Vesuvius challenge. The data here isn't unique and is already backed up on the dl.ash2txt.org server and probably somewhere in the University of Kentucky as well. This reduces the benefits of additional data redundancy from the other RAID configurations. RAID 0 is the only one that does not reduce the storage space you can use, and improves performance. But RAID 0 does come with a risk. If one of the drives does fail, the data across all the drives is rendered useless as the striping relies on each drive to serve the data. This means the unlikely event of a failure would require us to re-download all the data we were storing. Unlike some situations we are not facing a total data loss, but we would have to probably spend days re-downloading all of it. The performance improvements of RAID 0 with SSD's on an external devices aren't going to provide a substantial enough difference for most to make this risk worth it, but RAID 0 allows those drives working in unison to be treated as one logical unit. This will reduce the friction and annoyance of having to remember which data is on which drive and changing data paths around in your code as all of the data is just on the one RAID array. This abstraction is what pushes me over the edge of recommending using RAID, and specifically RAID 0, unless you want to buy 2x as much storage and go for a RAID 1+0 setup to mitigate the data loss and re-download risk. But that is rather expensive.
+
+To setup RAID you will need hardware that allows for it, which I will discuss in the following section. But you will also need software capable of setting up a RAID array, which usually isn't free for reliable software. Some things to note is that setting up a RAID array requires all the drives in use are erased, ideally they are a set of new drives. Also once setup, RAID 0 cannot be expanded without re-erasing all of the drives due to the data striping, so keep that in mind. 
 
 # Storage Device External Enclosures/NAS
+##Buying recommendations based on use case and connections.
 
  
 
