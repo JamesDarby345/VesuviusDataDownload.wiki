@@ -1,4 +1,4 @@
-Spreadsheet version: [Vesuvius Data Spreadsheet](https://docs.google.com/spreadsheets/d/1k-7HUyPSsE_Or-In-OrkbsXCLfPm1NTHj6vGvmH80R4/edit?usp=sharing) No pictures :(
+Spreadsheet version: [Vesuvius Data Spreadsheet](https://docs.google.com/spreadsheets/d/1k-7HUyPSsE_Or-In-OrkbsXCLfPm1NTHj6vGvmH80R4/edit?usp=sharing)
 
 # Table of Contents:
 
@@ -44,6 +44,7 @@ Spreadsheet version: [Vesuvius Data Spreadsheet](https://docs.google.com/spreads
   - Tif size: 35-70MB
   - Total Tifs: 14375
   - Total size: ~993GB
+  - Updated size soon to be: ~964GB
 
 # Scroll 2: PHerc Paris 3
 <img src="https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/76390918-68a1-450f-8cec-4c712d782427" width=400><br>
