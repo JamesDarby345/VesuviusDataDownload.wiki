@@ -13,6 +13,7 @@ Before proceeding, you must agree to the data license to be provided the [login 
          - [obj file to volume grid mask](#obj-file-to-volume-grid-masks)
       - [Segments](#segments)
       - [Fragments](#fragments)
+      - [tif vs png vs jpg](#tif-vs-png-vs-jpg)
       - [ID numbers](#id-numbers)
 
 **[What community created tools do what](#what-community-created-tools-do-what)**
@@ -71,7 +72,7 @@ Another other important segment file type is the .obj files, which specifies whe
 
 <img src=https://github.com/JamesDarby345/VesuviusDataDownload/assets/49734270/d4e277fe-a575-440e-b53f-61fc6eda42a1 width=500>
 
-The dots are vertices that happen to land exactly on the shown planes, and the white lines are the faces that are connected between bertices that don't land on the shown, x, y and z planes in that view.
+The dots are vertices that happen to land exactly on the shown planes, and the white lines are the faces that are connected between vertices that don't land on the shown, x, y and z planes in that view.
 
 The .obj files, along with other file types, allow for flattening of the vertices into the nice flat segments shown previously.Volume Cartographer also has a whole flattening pipeline, and the details of how it works and all the files it creates and uses go beyond the scope of this document, but understanding what is going on may help make better auto-segmentation techniques. 
 
@@ -89,6 +90,23 @@ From left to right we have the Infrared (ir) camera image of the surface, the bi
 The Fragments and their accompanying files are primarily useful for training and verifying Machine Learning ink detection models.
 
 _The fragments can be downloaded using the download_fragment_fx.py files in each fragment folder._
+
+## tif vs png vs jpg
+Before going over tif vs png vs jpg, ill quickly clarify what 8-bit vs 16-bit image precision is.
+### Image precision
+The bit number is how many bits are assigned to each pixel to store color depth information. 8-bit stores values from 0 to 255, while 16 bit stores values from 0 to 65536. This adds increased precision, but doubles the image file size. This extra precision may or may not be useful for ink detection applications, as the 2023 gp model only used a precision of 0-200 for color depth. 
+
+### format pros and cons
+The data in its original form is 16-bit precision .tif files, which are lossless, meaning resaving them over and over won't introduce any compression artifacts, and contain as much of the original CT scan data fidelity as possible. The .tif files are also large, very large. The .tif file format also allows for images to be stacked in single files, as used in the volume grids, which other formats like .png and .jpg don't support. The full .tif files would allow for the most confident predictions as no information could be lost if using this format, but you then have to deal with GB's & TB's of data.
+
+The .png format is also lossless, supports 16-bit and 8-bit color depth and are usually smaller than .tif files as .png uses lossless compression. Though .tif files can be losslessly compressed, with schemes such as lzw, but that usually means the .tif files take longer to read, affecting usability in real time applications like Volume Cartographer and increasing I/O load times in general. 
+
+The .jpg format only supports 8-bit depth, and is much smaller than .tif and .png files. This is because it uses lossy compression and is not lossless. This means that each time a .jpg file is saved, it could be introducing compression artifacts that could mess with ink signal in the worst case. But from the experience of those training and running ink detection models so far, using .jpg files seem to not cause much of an effect. Though it would be un-advisable to use them for an application where you read, change and resave them a lot as they could slowly degrade.
+
+### My opinion on data formats
+The 90-95% data size compression of .jpg files reduces the friction of using the data considerably, increasing accessibility drastically, and allowing for faster iteration and improvement of tools & techniques. The potential risk is that the compression could remove some faint signal hidden in the 16-bit depth, or compression artifacts cause some sort of hallucination and misreadings. Thus in my opinion providing the .jpg format for tools to be developed and iterated upon makes sense for the faster iteration cycles it allows and ease of use. But final products that require our highest possible confidence that they are as close to the truth as possible should  be done on the full .tif data with only lossless compression techniques applied. Perhaps the Vesuvius team will provide some guidance on what they will accept for submissions in the future. 
+
+_you can copy and convert .tif /layers /volumes and /masked_volumes directories to png or jpg files with the parallel_tif_to_jpg_or_png.py file in the Utilities directory of this repo. The file is parallelized and thus comparatively fast, can be pointed at a root folder and will find all the /layers /volumes and /masked_volumes subdirectories, and is interruptible. See the comment in the file itself for how to use._ 
 
 ## ID Numbers
 The ID is a date and number to uniquely identify a scroll scan folder and its data. Each .tif file in the folder is not uniquely named between scrolls, simply providing the z-axis coordinate, 00000.tif, 10000.tif etc. The masked volumes use the same ID for the folder as the volumes, as do the volume cubes, but the cubes are named differently as the name provides the y,x,z coordinates of where the cube is from. The first 4 fragments were not given ID's, while the later Fragment scans do have ID's. Essentially the folder structure, typically the id number, differentiates the .tif files as the .tif names are used to provide the z-axis information.
